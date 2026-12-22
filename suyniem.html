@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tin Giáo Hội Toàn Cầu</title>
+    <link rel="stylesheet" href="style/style.css">
+    <style>
+        .phan-trang {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin: 28px 0 36px;
+        }
+        .phan-trang button {
+            min-width: 38px;
+            height: 38px;
+            padding: 0 12px;
+            border: 1px solid #0568ae;
+            background: #ffffff;
+            color: #0568ae;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .phan-trang button:hover:not(:disabled) {
+            background: #e8f3fc;
+        }
+        .phan-trang button.active {
+            background: #0568ae;
+            color: #ffffff;
+        }
+        .phan-trang button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+    </style>
+
+
+    <script src="data/data-giaohoitoancau.js"></script>
+    <script>
+        (function () {
+            const PAGE_SIZE = 9;
+            const container = document.getElementById("danh-sach-tin-tuc");
+            const paginationEl = document.getElementById("phan-trang");
+            const anchorEl = document.getElementById("danh-muc-anchor");
+
+            if (!container || !paginationEl || !Array.isArray(window.DANH_SACH_TIN)) return;
+
+            const allItems = window.DANH_SACH_TIN;
+            const totalPages = Math.max(1, Math.ceil(allItems.length / PAGE_SIZE));
+            let currentPage = 1;
+
+            const escapeHtml = (str = "") =>
+                String(str)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;");
+
+            function renderPosts(page) {
+                const start = (page - 1) * PAGE_SIZE;
+                const pageItems = allItems.slice(start, start + PAGE_SIZE);
+
+                container.innerHTML = pageItems.map((item) => {
+                    const title = escapeHtml(item.title || "");
+                    const img = escapeHtml(item.img || "");
+                    const url = escapeHtml(item.url || "#");
+                    const desc = item.desc ? `<p class="hop-tin-mota">${escapeHtml(item.desc)}</p>` : "";
+                    const date = item.date ? `<span class="hop-tin-ngay">${escapeHtml(item.date)}</span>` : "";
+
+                    return `
+                        <div class="hop-tin">
+                            <a href="${url}">
+                                <img src="${img}" alt="${title}">
+                            </a>
+                            <div class="hop-tin-noidung">
+                                ${date}
+                                <h3><a href="${url}">${title}</a></h3>
+                                ${desc}
+                                <a href="${url}" class="xem-them-btn">Đọc bài viết →</a>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+            }
+
+            function renderPagination() {
+                if (allItems.length <= PAGE_SIZE) {
+                    paginationEl.innerHTML = "";
+                    return;
+                }
+
+                let html = `<button type="button" data-page="${currentPage - 1}" ${currentPage === 1 ? "disabled" : ""}>← Trước</button>`;
+
+                for (let p = 1; p <= totalPages; p++) {
+                    const activeClass = p === currentPage ? "active" : "";
+                    html += `<button type="button" class="${activeClass}" data-page="${p}">${p}</button>`;
+                }
+
+                html += `<button type="button" data-page="${currentPage + 1}" ${currentPage === totalPages ? "disabled" : ""}>Sau →</button>`;
+                paginationEl.innerHTML = html;
+            }
+
+            function goToPage(page, shouldScroll = false) {
+                if (page < 1 || page > totalPages) return;
+                currentPage = page;
+                renderPosts(currentPage);
+                renderPagination();
+
+                if (shouldScroll && anchorEl) {
+                    anchorEl.scrollIntoView({ behavior: "smooth", block: "start" });
+                }
+            }
+
+            paginationEl.addEventListener("click", (e) => {
+                const btn = e.target.closest("button[data-page]");
+                if (!btn || btn.disabled) return;
+                const targetPage = Number(btn.getAttribute("data-page"));
+                goToPage(targetPage, true);
+            });
+
+            goToPage(1, false);
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suy Niệm lời Chúa</title>
+    <link rel="stylesheet" href="style/style.css">
+    <style>
+        .phan-trang {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin: 28px 0 36px;
+        }
+        .phan-trang button {
+            min-width: 38px;
+            height: 38px;
+            padding: 0 12px;
+            border: 1px solid #0568ae;
+            background: #ffffff;
+            color: #0568ae;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .phan-trang button:hover:not(:disabled) {
+            background: #e8f3fc;
+        }
+        .phan-trang button.active {
+            background: #0568ae;
+            color: #ffffff;
+        }
+        .phan-trang button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+
+    <!---------------------------- KHOI: THANH MENU NGANG -------------------------->
+    <nav class="navbar navbar-pc">
+        <ul>
+            <li><a href="index.html">⛪   Trang Chủ</a></li>
+            <li><a href="gioithieu.html">Giới Thiệu</a></li>
+
+            <li class="dropdown">
+                <a href="cacgiaoho.html">Các Giáo Họ ▾</a>
+                <ul class="dropdown-content">
+                    <li><a href="ghthanhgioan.html">Thánh Gioan</a></li>
+                    <li><a href="ghthanhmartino.html">Thánh Martinô</a></li>
+                    <li><a href="ghmelentroi.html">Mẹ Lên Trời</a></li>
+                    <li><a href="ghthanhanre.html">Thánh Anrê</a></li>
+                    <li><a href="ghmevonhiem.html">Mẹ Vô Nhiễm</a></li>
+                    <li><a href="ghhoduyan.html">Họ Duy Ân</a></li>
+                </ul>
+            </li>
+
+            <li class="dropdown">
+                <a href="loichua.html">Lời Chúa ▾</a>
+                <ul class="dropdown-content">
+                    <li><a href="danhmuc-loichuamoingay.html">Lời Chúa Mỗi Ngày</a></li>
+                    <li><a href="danhmuc-suyniemloichua.html">Suy Niệm lời Chúa</a></li>
+                </ul>
+            </li>
+
+            <li class="dropdown">
+                <a href="tintuc.html">Tin Tức ▾</a>
+                <ul class="dropdown-content">
+                    <li><a href="danhmuc-tingiaoxu.html">Tin Giáo Xứ</a></li>
+                    <li><a href="danhmuc-tingiaophan.html">Tin Giáo Phận</a></li>
+                    <li><a href="danhmuc-tingiaohoivietnam.html">Giáo Hội Việt Nam</a></li>
+                    <li><a href="danhmuc-tingiaohoitoancau.html">Giáo Hội Toàn Cầu</a></li>
+                </ul>
+            </li>
+
+            <li><a href="lienhe.html">Liên Hệ</a></li>
+        </ul>
+    </nav>
+
+    <!-- BẢN MENU THU GỌN DÀNH CHO ĐIỆN THOẠI MỚI -->
+    <nav class="navbar-mobile">
+        <a href="index.html">⛪ Trang Chủ</a>
+        <a href="danhmuc-loichua.html">📖 Lời Chúa</a>
+        <a href="danhmuc-tintuc.html">📖 Tin Tức</a>
+        <a href="lienhe.html">📞 Liên Hệ</a>
+    </nav>
+
+
+    <!------------------------KHOI ANH BANNER CHINH ------------------------------->
+    <div class="banner-pc">
+        <div class="banner-container">
+            <img src="anh/banner.png" alt="Banner Máy Tính">
+        </div>
+    </div>
+
+    <!-- BANNER ĐIỆN THOẠI MỚI -->
+    <div class="banner-mobile">
+        <img src="anh/banner-mobile.png" alt="Banner Điện Thoại">
+    </div>
+
+    <!-------------------------- gach duoi banner chinh -------------------------->
+    <div class="cum-gach-ngang-duoi-banner">
+        <h2 style="text-align: left; color: #d0d0d0; font-size: 18px;"></h2>
+    </div>
+
+    <!-- KHỐI TIÊU ĐỀ DANH MỤC CÓ ĐƯỜNG GẠCH DÀI -->
+    <div class="cum-tieu-de-danh-muc" id="danh-muc-anchor">
+        <h2 style="text-align: left; color: #0568ae; font-size: 18px;">SUY NIỆM LỜI CHÚA</h2>
+    </div>
+
+    <!-- VÙNG CHỨA CÁC BÀI VIẾT XẾP HÀNG NGANG -->
+    <div class="wrapper">
+        <div class="tin-tuc-flex" id="danh-sach-tin-tuc"></div>
+        <nav class="phan-trang" id="phan-trang" aria-label="Phân trang tin tức"></nav>
+    </div>
+
+    <!-------------------------- THÀNH PHẦN MỚI: CHÂN TRANG 3 CỘT CHUYÊN NGHIỆP ------------------------------>
+    <footer>
+        <div class="footer-flex">
+
+            <!-- CỘT 1: THÔNG TIN TỔNG QUAN -->
+            <div class="footer-cot">
+                <h3>⛪ Giáo Xứ Hồng Ân</h3>
+                <p><strong>Địa chỉ:</strong> Giáo hạt Long Khánh - Giáo phận Xuân Lộc</p>
+                <p><strong>Email:</strong> btt.giaoxuhongan@gmail.com</p>
+                <p>Trang thông tin chính thức của Giáo xứ, nơi cập nhật các tin tức phụng vụ,
+                   sinh hoạt giáo lý của cộng đoàn dân Chúa.</p>
+            </div>
+
+            <!-- CỘT 2: LỊCH THÁNH LỄ -->
+            <div class="footer-cot">
+                <h3>⏰ GIỜ THÁNH LỄ</h3>
+                <ul>
+                    <li><strong>Ngày thường:</strong> 04h45 & 17h30</li>
+                    <li><strong>Thứ Bảy (Lễ thay Chủ Nhật):</strong> 17h30</li>
+                    <li><strong>Chủ Nhật:</strong>
+                        <br>+ Lễ 1 (Thiếu nhi): 06h30
+                        <br>+ Lễ 2 (Giới trẻ & Cộng đoàn): 08h30
+                        <br>+ Lễ 3 (Cộng đoàn): 16h30
+                    </li>
+                </ul>
+            </div>
+
+            <!-- CỘT 3: LIÊN KẾT NHANH / LIÊN HỆ -->
+            <div class="footer-cot">
+                <h3>🔗 LIÊN KẾT NHANH</h3>
+                <ul>
+                    <li><a href="gioithieu.html" style="color: #ecf0f1; text-decoration: none;">▶ Giới thiệu Giáo xứ</a></li>
+                    <li><a href="cacgiaoho.html" style="color: #ecf0f1; text-decoration: none;">▶ Danh sách các Giáo họ</a></li>
+                    <li><a href="lienhe.html" style="color: #ecf0f1; text-decoration: none;">▶ Gửi hòm thư góp ý/ý kiến</a></li>
+                </ul>
+                <p style="margin-top: 15px;"><strong>Điện thoại:</strong> 0251.xxx.xxxx (Văn phòng GX)</p>
+            </div>
+
+        </div>
+
+        <!-- Dòng bản quyền cuối trang -->
+        <div class="footer-copyright">
+            <p>© 2026 Giáo Xứ Hồng Ân - Được thiết kế bởi Ban Truyền Thông Giáo Xứ</p>
+        </div>
+    </footer>
+
+    <script src="data/data-loichua.js"></script>
+    <script>
+        (function () {
+            const PAGE_SIZE = 9;
+            const container = document.getElementById("danh-sach-tin-tuc");
+            const paginationEl = document.getElementById("phan-trang");
+            const anchorEl = document.getElementById("danh-muc-anchor");
+
+            if (!container || !paginationEl || !Array.isArray(window.DATA_2)) return;
+
+            const allItems = window.DATA_2;
+            const totalPages = Math.max(1, Math.ceil(allItems.length / PAGE_SIZE));
+            let currentPage = 1;
+
+            const escapeHtml = (str = "") =>
+                String(str)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;");
+
+            function renderPosts(page) {
+                const start = (page - 1) * PAGE_SIZE;
+                const pageItems = allItems.slice(start, start + PAGE_SIZE);
+
+                container.innerHTML = pageItems.map((item) => {
+                    const title = escapeHtml(item.title || "");
+                    const img = escapeHtml(item.img || "");
+                    const url = escapeHtml(item.url || "#");
+                    const desc = item.desc ? `<p class="hop-tin-mota">${escapeHtml(item.desc)}</p>` : "";
+                    const date = item.date ? `<span class="hop-tin-ngay">${escapeHtml(item.date)}</span>` : "";
+
+                    return `
+                        <div class="hop-tin">
+                            <a href="${url}">
+                                <img src="${img}" alt="${title}">
+                            </a>
+                            <div class="hop-tin-noidung">
+                                ${date}
+                                <h3><a href="${url}">${title}</a></h3>
+                                ${desc}
+                                <a href="${url}" class="xem-them-btn">Đọc bài viết →</a>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+            }
+
+            function renderPagination() {
+                if (allItems.length <= PAGE_SIZE) {
+                    paginationEl.innerHTML = "";
+                    return;
+                }
+
+                let html = `<button type="button" data-page="${currentPage - 1}" ${currentPage === 1 ? "disabled" : ""}>← Trước</button>`;
+
+                for (let p = 1; p <= totalPages; p++) {
+                    const activeClass = p === currentPage ? "active" : "";
+                    html += `<button type="button" class="${activeClass}" data-page="${p}">${p}</button>`;
+                }
+
+                html += `<button type="button" data-page="${currentPage + 1}" ${currentPage === totalPages ? "disabled" : ""}>Sau →</button>`;
+                paginationEl.innerHTML = html;
+            }
+
+            function goToPage(page, shouldScroll = false) {
+                if (page < 1 || page > totalPages) return;
+                currentPage = page;
+                renderPosts(currentPage);
+                renderPagination();
+
+                if (shouldScroll && anchorEl) {
+                    anchorEl.scrollIntoView({ behavior: "smooth", block: "start" });
+                }
+            }
+
+            paginationEl.addEventListener("click", (e) => {
+                const btn = e.target.closest("button[data-page]");
+                if (!btn || btn.disabled) return;
+                const targetPage = Number(btn.getAttribute("data-page"));
+                goToPage(targetPage, true);
+            });
+
+            goToPage(1, false);
+        })();
+    </script>
+      <script>
+        function loadPartial(url, targetId) {
+            fetch(url)
+                .then(function (response) {
+                    if (!response.ok) {
+                        throw new Error("Không tải được " + url);
+                    }
+                    return response.text();
+                })
+                .then(function (html) {
+                    const el = document.getElementById(targetId);
+                    if (el) {
+                        el.innerHTML = html;
+                    }
+                })
+                .catch(function (error) {
+                    console.error(error);
+                });
+        }
+
+        loadPartial("menu.html", "menu-container");
+        loadPartial("footer.html", "footer-container");
+    </script>
+</body>
+</html>

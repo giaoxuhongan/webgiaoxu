@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6 Tin Suy Niệm Lời Chúa</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+            padding: 12px;
+        }
+        .section-wrapper {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 14px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1a4f7c;
+            margin-bottom: 12px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #1a4f7c;
+            text-transform: uppercase;
+        }
+        .news-scroll {
+            width: 100%;
+            overflow-x: auto;
+            padding-bottom: 6px;
+        }
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(165px, 1fr));
+            gap: 10px;
+            min-width: 1040px;
+        }
+        .news-card {
+            display: flex;
+            flex-direction: column;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .news-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        }
+        .news-thumb {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+            background-color: #e9ecef;
+            display: block;
+        }
+        .news-body {
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            justify-content: space-between;
+        }
+        .news-title {
+            font-size: 12px;
+            line-height: 1.35;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 6px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .news-date {
+            font-size: 11px;
+            color: #6b7280;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="section-wrapper">
+        <div class="section-title">Suy Niệm Lời Chúa</div>
+        <div class="news-scroll">
+            <div id="news-container" class="news-grid"></div>
+        </div>
+    </div>
+
+    <script src="data/data-loichua.js"></script>
+    <script>
+        (function () {
+            const container = document.getElementById('news-container');
+            if (typeof DATA_2 === 'undefined' || !Array.isArray(DATA_2)) {
+                container.innerHTML = '<p>Không tìm thấy dữ liệu DATA_2.</p>';
+                return;
+            }
+
+            const top6 = DATA_2.slice(0, 6);
+
+            container.innerHTML = top6.map(item => `
+                <a class="news-card" href="${item.url}" target="_top">
+                    <img
+                        class="news-thumb"
+                        src="${item.img}"
+                        alt="${item.title.replace(/"/g, '&quot;')}"
+                        loading="lazy"
+                        onerror="this.src='anh/suyniem_loichua.jpg'; this.onerror=null;"
+                    >
+                    <div class="news-body">
+                        <div class="news-title">${item.title}</div>
+                        <div class="news-date">📅 ${item.date}</div>
+                    </div>
+                </a>
+            `).join('');
+        })();
+    </script>
+
+</body>
+</html>

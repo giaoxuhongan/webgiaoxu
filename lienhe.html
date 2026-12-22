@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Liên Hệ</title>
+    <!=========LENH GOI STYLE======================>
+
+    <link rel="stylesheet" href="style/style.css">
+</head>
+<body>
+
+    <!---------------------------- KHOI: THANH MENU NGANG -------------------------->
+
+      <nav class="navbar navbar-pc">
+        <ul>
+            <li><a href="index.html">⛪   Trang Chủ</a></li>
+            <li><a href="gioithieu.html">Giới Thiệu</a></li>
+
+            <li class="dropdown">
+                <a href="cacgiaoho.html">Các Giáo Họ ▾</a>
+                <ul class="dropdown-content">
+                    <li><a href="ghthanhgioan.html">Thánh Gioan</a></li>
+                    <li><a href="ghthanhmartino.html">Thánh Martinô</a></li>
+                    <li><a href="ghmelentroi.html">Mẹ Lên Trời</a></li>
+                    <li><a href="ghthanhanre.html">Thánh Anrê</a></li>
+                    <li><a href="ghmevonhiem.html">Mẹ Vô Nhiễm</a></li>
+                    <li><a href="ghhoduyan.html">Họ Duy Ân</a></li>
+                </ul>
+            </li>
+
+            <li class="dropdown">
+                <a href="loichua.html">Lời Chúa ▾</a>
+                <ul class="dropdown-content">
+                    <li><a href="danhmuc-loichuamoingay.html">Lời Chúa Mỗi Ngày</a></li>
+                    <li><a href="danhmuc-suyniemloichua.html">Suy Niệm lời Chúa</a></li>
+                </ul>
+            </li>
+
+            <li class="dropdown">
+                <a href="tintuc.html">Tin Tức ▾</a>
+                <ul class="dropdown-content">
+                    <li><a href="danhmuc-tingiaoxu.html">Tin Giáo Xứ</a></li>
+                    <li><a href="danhmuc-tingiaophan.html">Tin Giáo Phận</a></li>
+                    <li><a href="danhmuc-tingiaohoivietnam.html">Giáo Hội Việt Nam</a></li>
+                    <li><a href="danhmuc-tingiaohoitoancau.html">Giáo Hội Toàn Cầu</a></li>
+                </ul>
+            </li>
+
+            <li><a href="lienhe.html">Liên Hệ</a></li>
+        </ul>
+    </nav>
+
+    <!-- BẢN MENU THU GỌN DÀNH CHO ĐIỆN THOẠI MỚI -->
+    <nav class="navbar-mobile">
+        <a href="index.html">⛪ Trang Chủ</a>
+        <a href="danhmuc-loichua.html">📖 Lời Chúa</a>
+        <a href="danhmuc-tintuc.html">📖 Tin Tức</a>
+        <a href="lienhe.html">📞 Liên Hệ</a>
+    </nav>
+
+    <!------------------------KHOI ANH BANNER CHINH ------------------------------->
+
+    <div class="banner-pc">
+        <div class="banner-container">
+   
+    <img src="anh/banner.png" alt="Banner Máy Tính">
+   </div> 
+   </div>
+    <!-- BANNER ĐIỆN THOẠI MỚI (Dùng một tấm ảnh đứng hoặc ảnh cắt gọn riêng cho di động) -->
+ <div class="banner-mobile">
+    <img src="anh/banner-mobile.png" alt="Banner Điện Thoại">
+</div>
+    
+    <!-------------------------- gach duoi banner chinh -------------------------->
+     <div class="cum-gach-ngang-duoi-banner">
+    <h2 style="text-align: left; color: #d0d0d0; font-size: 18px;"></h2>
+</div>
+
+
+    <!-- KHỐI TIÊU ĐỀ DANH MỤC CÓ ĐƯỜNG GẠCH DÀI -->
+<div class="cum-tieu-de-danh-muc">
+    
+    <!-- Bạn có thể chỉnh căn lề (left, center, right) và màu sắc ngay tại dòng h2 này -->
+    <h2 style="text-align: left; color: #03749d; font-size: 24px;">LIÊN HỆ</h2>
+
+</div>
+
+<!=========================NOI DUNG===============================================>
+<style>
+/* ================================
+   FORM LIÊN HỆ - GIÁO XỨ HỒNG ÂN
+   ================================ */
+
+.container-lienhe {
+    max-width: 650px;
+    margin: 30px auto 40px;
+    padding: 28px 30px 30px;
+    background: #ffffff;
+    border-radius: 14px;
+    border: 1px solid #e7e7e7;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.07);
+    box-sizing: border-box;
+}
+
+/* Tiêu đề */
+.container-lienhe h2 {
+    margin: 0;
+    padding-bottom: 13px;
+    text-align: center;
+    color: #0F5132;
+    font-size: 25px;
+    font-weight: 700;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+/* Dòng giới thiệu */
+.lienhe-mo-ta {
+    margin: 16px 0 25px;
+    text-align: center;
+    color: #777;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Nhóm nhập */
+.form-group {
+    margin-bottom: 18px;
+}
+
+/* Nhãn */
+.form-group label {
+    display: block;
+    width: 100%;
+    margin: 0 0 7px 0;
+    padding: 0;
+    text-align: left !important;
+    color: #333;
+    font-size: 14px;
+    font-weight: 600;
+    box-sizing: border-box;
+}
+
+/* Ô nhập */
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d8d8d8;
+    border-radius: 7px;
+    background: #fafafa;
+    color: #333;
+    font-size: 15px;
+    font-family: inherit;
+    box-sizing: border-box;
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+/* Khi bấm vào ô */
+.form-group input:focus,
+.form-group textarea:focus {
+    background: #fff;
+    border-color: #1689b5;
+    box-shadow: 0 0 0 3px rgba(22, 137, 181, 0.10);
+}
+
+/* Ô lời nhắn */
+.form-group textarea {
+    min-height: 135px;
+    resize: vertical;
+}
+
+/* Nút gửi */
+.btn-submit {
+    width: 100%;
+    margin-top: 3px;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 7px;
+    background: #0F5132;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+/* Hover */
+.btn-submit:hover {
+    background: #146d43;
+    box-shadow: 0 5px 15px rgba(139, 0, 0, 0.18);
+}
+
+/* Khi đang gửi */
+.btn-submit:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* Thông báo */
+.thong-bao-lienhe {
+    display: none;
+    margin-top: 16px;
+    padding: 12px 15px;
+    border-radius: 7px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Thành công */
+.thanh-cong {
+    display: block;
+    background: #edf8f0;
+    color: #247a3d;
+    border: 1px solid #b9dfc2;
+}
+
+/* Lỗi */
+.loi {
+    display: block;
+    background: #fff3f3;
+    color: #a12626;
+    border: 1px solid #efc1c1;
+}
+
+
+/* ================================
+   ĐIỆN THOẠI
+   ================================ */
+
+@media (max-width: 600px) {
+
+    .container-lienhe {
+        margin: 20px 12px 30px;
+        padding: 22px 18px 24px;
+        border-radius: 12px;
+    }
+
+    .container-lienhe h2 {
+        font-size: 22px;
+    }
+
+    .lienhe-mo-ta {
+        font-size: 14px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        font-size: 16px;
+    }
+}
+</style>
+
+
+<!-- ================================
+     FORM LIÊN HỆ
+     ================================ -->
+
+<div class="container-lienhe">
+
+    <h2>Gửi lời nhắn đến Giáo xứ</h2>
+
+    <p class="lienhe-mo-ta">
+        Quý ông bà, anh chị em có thể gửi lời nhắn hoặc ý kiến
+        đến Giáo xứ Hồng Ân qua biểu mẫu dưới đây.
+    </p>
+
+
+    <form id="formLienHe"
+          action="https://api.web3forms.com/submit"
+          method="POST">
+
+        <!-- ACCESS KEY -->
+        <input type="hidden"
+               name="access_key"
+               value="71d1be46-b8a1-49bb-81ac-b4f44a255cb3">
+
+
+        <!-- TÊN HIỂN THỊ -->
+        <input type="hidden"
+               name="from_name"
+               id="fromName"
+               value="Website Giáo xứ Hồng Ân">
+
+
+        <!-- TIÊU ĐỀ EMAIL -->
+        <input type="hidden"
+               name="subject"
+               value="Có lời nhắn liên hệ mới từ Website Giáo xứ Hồng Ân">
+
+
+        <!-- EMAIL TRẢ LỜI -->
+        <input type="hidden"
+               name="replyto"
+               id="replyTo"
+               value="">
+
+
+        <!-- NỘI DUNG EMAIL -->
+        <input type="hidden"
+               name="message"
+               id="emailMessage"
+               value="">
+
+
+        <!-- CHỐNG SPAM -->
+        <input type="checkbox"
+               name="botcheck"
+               style="display:none;">
+
+
+        <!-- HỌ VÀ TÊN -->
+        <div class="form-group">
+
+            <label for="name">
+                Họ và Tên
+            </label>
+
+            <input
+                type="text"
+                id="name"
+                placeholder="Nhập họ và tên của bạn..."
+                required>
+
+        </div>
+
+
+        <!-- EMAIL -->
+        <div class="form-group">
+
+            <label for="email">
+                Email
+            </label>
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Nhập địa chỉ email của bạn..."
+                required>
+
+        </div>
+
+
+        <!-- LỜI NHẮN -->
+        <div class="form-group">
+
+            <label for="messageText">
+                Lời nhắn
+            </label>
+
+            <textarea
+                id="messageText"
+                rows="5"
+                placeholder="Bạn muốn nhắn gửi điều gì đến Giáo xứ?"
+                required></textarea>
+
+        </div>
+
+
+        <!-- NÚT GỬI -->
+        <button
+            type="submit"
+            class="btn-submit"
+            id="btnGui">
+
+            Gửi Tin Nhắn
+
+        </button>
+
+
+        <!-- THÔNG BÁO -->
+        <div
+            id="thongBao"
+            class="thong-bao-lienhe">
+        </div>
+
+    </form>
+
+</div>
+
+
+<script>
+
+document.getElementById("formLienHe").addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    const form = this;
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("messageText").value.trim();
+
+    const button = document.getElementById("btnGui");
+    const thongBao = document.getElementById("thongBao");
+
+    /* Tạo nội dung email tiếng Việt */
+    const emailContent =
+        "HỌ VÀ TÊN: " + name +
+        "\n\n" +
+        "EMAIL: " + email +
+        "\n\n" +
+        "LỜI NHẮN:\n" +
+        message;
+
+
+    /* Đưa thông tin vào Web3Forms */
+    document.getElementById("emailMessage").value = emailContent;
+
+    document.getElementById("fromName").value =
+        name + " - Website Giáo xứ Hồng Ân";
+
+    document.getElementById("replyTo").value = email;
+
+
+    /* Trạng thái đang gửi */
+    button.disabled = true;
+    button.innerHTML = "⏳ Đang gửi...";
+
+    thongBao.className = "thong-bao-lienhe";
+    thongBao.innerHTML = "";
+
+
+    try {
+
+        const response = await fetch(form.action, {
+            method: "POST",
+            body: new FormData(form)
+        });
+
+        const data = await response.json();
+
+
+        if (data.success) {
+
+            thongBao.className =
+                "thong-bao-lienhe thanh-cong";
+
+            thongBao.innerHTML =
+                "✓ Cảm ơn bạn! Lời nhắn đã được gửi thành công đến Giáo xứ Hồng Ân.";
+
+            /* Xóa form */
+            document.getElementById("name").value = "";
+            document.getElementById("email").value = "";
+            document.getElementById("messageText").value = "";
+
+        } else {
+
+            throw new Error(
+                data.message || "Không thể gửi tin nhắn."
+            );
+
+        }
+
+    } catch (error) {
+
+        thongBao.className =
+            "thong-bao-lienhe loi";
+
+        thongBao.innerHTML =
+            "✕ Rất tiếc, chưa thể gửi lời nhắn. Vui lòng thử lại sau.";
+
+    }
+
+
+    /* Khôi phục nút */
+    button.disabled = false;
+    button.innerHTML = "Gửi Tin Nhắn";
+
+});
+
+</script>
+
+
+
+<!-------------------------- THÀNH PHẦN MỚI: CHÂN TRANG 3 CỘT CHUYÊN NGHIỆP ------------------------------>
+    <footer>
+        <div class="footer-flex">
+            
+            <!-- CỘT 1: THÔNG TIN TỔNG QUAN -->
+
+            <div class="footer-cot">
+                <h3>⛪ Giáo Xứ Hồng Ân</h3>
+                <p><strong>Địa chỉ:</strong> Giáo hạt Long Khánh - Giáo phận Xuân Lộc</p>
+                <p><strong>Email:</strong> btt.giaoxuhongan@gmail.com</p>
+                <p>Trang thông tin chính thức của Giáo xứ, nơi cập nhật các tin tức phụng vụ, 
+                   sinh hoạt giáo lý của cộng đoàn dân Chúa.</p>
+            </div>
+
+            <!-- CỘT 2: LỊCH THÁNH LỄ -->
+
+            <div class="footer-cot">
+                <h3>⏰ GIỜ THÁNH LỄ</h3>
+                <ul>
+                <li><strong>Ngày thường:</strong> 04h45 & 17h30</li>
+                <li><strong>Thứ Bảy (Lễ thay Chủ Nhật):</strong> 17h30</li>
+                <li><strong>Chủ Nhật:</strong>
+                <br>+ Lễ 1 (Thiếu nhi): 06h30
+                <br>+ Lễ 2 (Giới trẻ & Cộng đoàn): 08h30
+                <br>+ Lễ 3 (Cộng đoàn): 16h30
+                </li>
+                </ul>
+                </div>
+
+            <!-- CỘT 3: LIÊN KẾT NHANH / LIÊN HỆ -->
+            <div class="footer-cot">
+                <h3>🔗 LIÊN KẾT NHANH</h3>
+                <ul>
+                    <li><a href="gioithieu.html" style="color: #ecf0f1; text-decoration: none;">▶ Giới thiệu Giáo xứ</a></li>
+                    <li><a href="cacgiaoho.html" style="color: #ecf0f1; text-decoration: none;">▶ Danh sách các Giáo họ</a></li>
+                    <li><a href="lienhe.html" style="color: #ecf0f1; text-decoration: none;">▶ Gửi hòm thư góp ý/ý kiến</a></li>
+                </ul>
+                <p style="margin-top: 15px;"><strong>Điện thoại:</strong> 0251.xxx.xxxx (Văn phòng GX)</p>
+            </div>
+
+        </div>
+
+        <!-- Dòng bản quyền cuối trang -->
+        <div class="footer-copyright">
+            <p>© 2026 Giáo Xứ Hồng Ân - Được thiết kế bởi Ban Truyền Thông Giáo Xứ</p>
+        </div>
+    </footer>
+
+</body>
+</html>
