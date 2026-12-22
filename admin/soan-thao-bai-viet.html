@@ -1,0 +1,2356 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soạn Thảo &amp; Xuất Bài Viết HTML - Giáo Xứ Hồng Ân</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f4f7;
+      margin: 0;
+      padding: 20px;
+      color: #222;
+    }
+    .container {
+      max-width: 1800px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 10px;
+      padding: 24px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 2px solid #efefef;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 21px;
+      color: #7b1818;
+    }
+    .sub-note {
+      font-size: 13px;
+      color: #555;
+      margin-top: 4px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.25fr;
+      gap: 22px;
+    }
+    @media (max-width: 980px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: #fafafa;
+      border: 1px solid #e2e5ea;
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .panel h2 {
+      margin: 0 0 12px 0;
+      font-size: 17px;
+      color: #222;
+    }
+    label {
+      display: block;
+      font-weight: bold;
+      font-size: 13.5px;
+      margin-top: 10px;
+      margin-bottom: 4px;
+    }
+    input[type="text"], select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #c8cdd5;
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: Arial, sans-serif;
+      background: #fff;
+    }
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 600px) {
+      .row-2 { grid-template-columns: 1fr; }
+    }
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+    }
+    .label-row label { margin: 0; }
+    .preset-btns, .editor-toolbar, .action-btns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    button {
+      border: none;
+      border-radius: 6px;
+      padding: 8px 13px;
+      font-size: 13.5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-mini {
+      padding: 3px 8px;
+      font-size: 11.5px;
+      background: #e9ecef;
+      color: #333;
+      border: 1px solid #ced4da;
+    }
+    .btn-mini.active {
+      background: #7b1818;
+      color: #fff;
+      border-color: #7b1818;
+    }
+    .btn-tool {
+      padding: 5px 9px;
+      font-size: 12px;
+      background: #e9ecef;
+      color: #222;
+      border: 1px solid #ced4da;
+    }
+    .btn-primary { background: #7b1818; color: #fff; }
+    .btn-success { background: #1f7a4c; color: #fff; }
+    .btn-blue { background: #1565c0; color: #fff; }
+    .btn-secondary { background: #e0e3e8; color: #222; }
+    .btn-danger { background: #c62828; color: #fff; }
+    .btn-danger:hover { background: #9e1b1b; }
+
+    .upload-box {
+      background: #fff;
+      border: 1px dashed #b9c0ca;
+      border-radius: 8px;
+      padding: 10px;
+      margin-top: 6px;
+    }
+    .preview-thumb {
+      margin-top: 8px;
+      width: 100%;
+      height: 145px;
+      background: #f1f3f5;
+      border: 1px solid #dee2e6;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: #777;
+      font-size: 12px;
+    }
+    .preview-thumb img {
+      max-width: 200%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .status-text {
+      font-size: 12.5px;
+      margin-top: 6px;
+      min-height: 18px;
+    }
+
+    .mode-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .mode-tab {
+      padding: 6px 12px;
+      font-size: 13px;
+      background: #e9ecef;
+      color: #333;
+      border-radius: 6px;
+    }
+    .mode-tab.active {
+      background: #0f5132;
+      color: #fff;
+    }
+    .hidden { display: none !important; }
+
+    .live-preview-frame {
+      width: 100%;
+      height: 1020px;
+      min-height: 620px;
+      border: 1px solid #d0d5dd;
+      border-radius: 6px;
+      background: #fff;
+    }
+    .html-source-box {
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      height: 760px;
+      min-height: 620px;
+      background: #1e1e1e;
+      color: #d4d4d4;
+      line-height: 1.45;
+    }
+    .rich-editor {
+      min-height: 380px;
+      max-height: 640px;
+      overflow-y: auto;
+      background: #fff;
+      border: 1px solid #c8cdd5;
+      border-radius: 6px;
+      padding: 12px;
+      margin-top: 6px;
+      font-size: 13pt;
+      line-height: 1.55;
+    }
+    .rich-editor a {
+      color: #1565c0;
+      text-decoration: underline;
+    }
+    .inline-img-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px;
+      margin-top: 8px;
+    }
+    .inline-link-box {
+      background: #f0f7ff;
+      border: 1px solid #9ec5fe;
+      border-radius: 8px;
+      padding: 10px;
+      margin-top: 8px;
+    }
+    .inline-img-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+    @media (max-width: 640px) {
+      .inline-img-grid { grid-template-columns: 1fr; }
+    }
+    .color-pick-wrap,
+    .font-size-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #e9ecef;
+      border: 1px solid #ced4da;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 12px;
+    }
+    .color-pick-wrap input[type="color"] {
+      width: 24px;
+      height: 22px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    .font-size-wrap select {
+      width: auto;
+      padding: 2px 6px;
+      font-size: 12px;
+      border: 1px solid #adb5bd;
+      border-radius: 4px;
+      background: #fff;
+      cursor: pointer;
+    }
+    .anh-minh-hoa-dong {
+      text-align: center;
+      margin: 14px 0;
+    }
+    .anh-minh-hoa-dong img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+    }
+    .chu-thich-anh-dong {
+      font-size: 12pt;
+      font-style: italic;
+      color: #555;
+      margin-top: 5px;
+      text-align: center;
+    }
+    .inline-video-box {
+      background: #f4f8f6;
+      border: 1px solid #a3cfbb;
+      border-radius: 8px;
+      padding: 10px;
+      margin-top: 8px;
+    }
+    .video-mode-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 8px 0;
+      font-size: 13px;
+      font-weight: bold;
+      color: #0f5132;
+    }
+    .video-mode-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin: 0;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .editor-media-wrapper {
+      position: relative;
+      margin: 14px 0;
+      padding: 6px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .editor-media-wrapper:hover,
+    .editor-media-wrapper.selected-media {
+      border-color: #c62828;
+      background: #fff8f8;
+    }
+    .editor-media-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 6px;
+      padding: 4px 6px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+    }
+    .editor-media-controls .media-ctrl-label {
+      font-size: 11px;
+      font-weight: bold;
+      color: #475569;
+      margin-right: 2px;
+    }
+    .btn-size-media-editor {
+      background: #eef2f6;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 2px 7px;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-size-media-editor:hover {
+      background: #dbeafe;
+      border-color: #93c5fd;
+    }
+    .btn-size-media-editor.active {
+      background: #1565c0;
+      color: #fff;
+      border-color: #1565c0;
+    }
+    .btn-xoa-media-editor {
+      background: #c62828;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      padding: 3px 8px;
+      font-size: 11.5px;
+      font-weight: bold;
+      cursor: pointer;
+      opacity: 0.94;
+    }
+    .btn-xoa-media-editor:hover {
+      opacity: 1;
+      background: #9e1b1b;
+    }
+    .video-nhung-dong {
+      margin: 16px auto;
+      max-width: 720px;
+      width: 100%;
+    }
+    .khung-video-16-9 {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 8px;
+      background: #000;
+    }
+    .khung-video-16-9 iframe,
+    .khung-video-16-9 video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .file-sync-strip {
+      background: #eef6ff;
+      border: 1px solid #b6d4fe;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: #084298;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .js-sync-panel {
+      margin-top: 22px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .js-sync-panel h2 {
+      margin: 0 0 10px 0;
+      font-size: 17px;
+      color: #0f5132;
+    }
+    .js-code-box {
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      height: 260px;
+      background: #1e1e1e;
+      color: #d4d4d4;
+      line-height: 1.45;
+      margin-top: 8px;
+    }
+    .js-target-badge {
+      display: inline-block;
+      background: #e8f5e9;
+      color: #1b5e20;
+      border: 1px solid #a5d6a7;
+      border-radius: 5px;
+      padding: 3px 8px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="top-bar">
+    <div>
+      <h1>Soạn Thảo &amp; Xuất Bài Viết (.html) - Giáo Xứ Hồng Ân</h1>
+      <div class="sub-note">Soạn bài viết, tải ảnh lên Cloudinary theo thể loại, và xuất file <strong>.html</strong> đúng khung giao diện bài viết của website.</div>
+    </div>
+    <div class="action-btns">
+      <button type="button" class="btn-secondary" id="loadSampleBtn">Nạp mẫu Thứ Ba CN 27</button>
+      <button type="button" class="btn-secondary" id="clearFormBtn">Xóa trắng form</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <h2>1. Thông Tin &amp; Nội Dung Bài Viết</h2>
+
+      <div class="row-2">
+        <div>
+          <label for="categorySelect">Thể loại bài viết</label>
+          <select id="categorySelect">
+            <option value="Lời Chúa Mỗi Ngày" data-back="lcloichuamoingay.html" data-folder="giaoxuhongan/loi-chua">Lời Chúa Mỗi Ngày</option>
+            <option value="Suy Niệm Lời Chúa" data-back="lcsuyniemloichua.html" data-folder="giaoxuhongan/loi-chua">Suy Niệm Lời Chúa</option>
+            <option value="Tin Tức Giáo Xứ" data-back="tingiaoxu.html" data-folder="giaoxuhongan/tin-tuc">Tin Tức Giáo Xứ</option>
+            <option value="Tin Tức Giáo Phận" data-back="tingiaophan.html" data-folder="giaoxuhongan/tin-tuc">Tin Tức Giáo Phận</option>
+            <option value="Giáo Hội Việt Nam" data-back="tingiaohoi.html" data-folder="giaoxuhongan/giao-hoi-viet-nam">Giáo Hội Việt Nam</option>
+            <option value="Giáo Hội Toàn Cầu" data-back="tintoancau.html" data-folder="giaoxuhongan/giao-hoi-toan-cau">Giáo Hội Toàn Cầu</option>
+          </select>
+        </div>
+        <div>
+          <label for="dateInput">Ngày hiển thị trong bài</label>
+          <input type="text" id="dateInput" placeholder="Ví dụ: 05/10/2026" />
+        </div>
+      </div>
+
+      <label for="titleInput">Tiêu đề bài viết (h1.bv-tieu-de)*</label>
+      <input type="text" id="titleInput" placeholder="Ví dụ: 06-10-2026.Thứ Ba sau Chúa Nhật 27 Thường niên. Năm A" />
+
+      <div class="row-2">
+        <div>
+          <div class="label-row" style="margin-top: 10px;">
+            <label for="fileNameInput">Tên file lưu (.html)</label>
+            <button type="button" class="btn-mini" id="autoSlugBtn" title="Tạo lại tên file không dấu từ tiêu đề">Tự động từ tiêu đề</button>
+          </div>
+          <input type="text" id="fileNameInput" placeholder="Tự động tạo từ tiêu đề không dấu..." />
+        </div>
+        <div>
+          <label for="backUrlInput">Link nút "⬅ Tin Liên Quan"</label>
+          <input type="text" id="backUrlInput" placeholder="danhmuc-loichuamoingay.html" />
+        </div>
+      </div>
+
+      <div class="label-row">
+        <label for="cloudName">Cloudinary Cloud Name</label>
+        <div class="preset-btns">
+          <button type="button" class="btn-mini active" id="tk1Btn">TK 1 (a6goixuq)</button>
+          <button type="button" class="btn-mini" id="tk2Btn">TK 2 (regktwu0)</button>
+        </div>
+      </div>
+      <div class="row-2">
+        <input type="text" id="cloudName" value="a6goixuq" placeholder="Cloud Name" />
+        <input type="text" id="uploadPreset" value="thiep_cuoi_online" placeholder="Upload Preset" />
+      </div>
+
+      <label>Ảnh chủ đề (hop-anh-chu-de)</label>
+      <div class="upload-box">
+        <input type="file" id="imgFileInput" accept="image/*" />
+        <div id="imgUploadStatus" class="status-text"></div>
+        <div class="preview-thumb" id="imgPreviewBox"><span>Chưa có ảnh chủ đề</span></div>
+        <label for="coverImgInput" style="font-size: 12px; margin-top: 8px;">Link ảnh chủ đề (img)</label>
+        <input type="text" id="coverImgInput" placeholder="https://..." />
+      </div>
+
+      <div class="label-row">
+        <label>Nội dung bài viết</label>
+        <div class="editor-toolbar">
+          <button type="button" class="btn-tool" data-cmd="bold" title="In đậm"><b>B</b></button>
+          <button type="button" class="btn-tool" data-cmd="italic" title="In nghiêng"><i>I</i></button>
+          <button type="button" class="btn-tool" data-cmd="underline" title="Gạch dưới"><b>U̲</b></button>
+          <button type="button" class="btn-tool" data-cmd="justifyLeft" title="Căn lề trái">Căn trái</button>
+          <button type="button" class="btn-tool" data-cmd="justifyCenter" title="Căn giữa">Căn giữa</button>
+          <button type="button" class="btn-tool" data-cmd="justifyRight" title="Căn phải">Căn phải</button>
+          <button type="button" class="btn-tool" data-cmd="justifyFull" title="Căn đều 2 bên (Justify)">Căn đều 2 bên</button>
+          <div class="font-size-wrap" title="Chọn kích cỡ font chữ">
+            <span>Cỡ chữ</span>
+            <select id="fontSizeSelect">
+              <option value="">Mặc định</option>
+              <option value="11pt">11pt</option>
+              <option value="12pt">12pt</option>
+              <option value="13pt" selected>13pt</option>
+              <option value="14pt">14pt</option>
+              <option value="15pt">15pt</option>
+              <option value="16pt">16pt</option>
+              <option value="18pt">18pt</option>
+            </select>
+          </div>
+          <div class="color-pick-wrap" title="Chọn màu chữ">
+            <span>Màu</span>
+            <input type="color" id="textColorPicker" value="#7b1818" />
+            <button type="button" class="btn-mini" id="applyTextColorBtn">Áp dụng</button>
+          </div>
+          <button type="button" class="btn-mini" data-color="#7b1818" style="color:#7b1818;">Đỏ đô</button>
+          <button type="button" class="btn-mini" data-color="#1565c0" style="color:#1565c0;">Xanh</button>
+          <button type="button" class="btn-mini" data-color="#222222" style="color:#222222;">Đen</button>
+          <button type="button" class="btn-tool" id="toggleInlineLinkBtn">🔗 Chèn link</button>
+          <button type="button" class="btn-tool" id="toggleInlineImgBtn">🖼️ Chèn ảnh</button>
+          <button type="button" class="btn-tool" id="toggleInlineVideoBtn">▶️ Chèn video</button>
+          <button type="button" class="btn-tool" id="insertQuoteBtn">✐ Trích dẫn</button>
+          <button type="button" class="btn-tool" id="pasteRawHtmlBtn">⌘ Dán mã HTML</button>
+        </div>
+      </div>
+
+      <div id="inlineLinkPanel" class="inline-link-box hidden">
+        <div style="font-size: 12.5px; font-weight: bold; color: #084298; margin-bottom: 6px;">
+          Chèn liên kết vào đoạn chữ đang chọn (hoặc nhập chữ hiển thị mới)
+        </div>
+        <div class="row-2">
+          <input type="text" id="inlineLinkUrlInput" placeholder="Dán đường dẫn (https://... hoặc ten-file.html)" />
+          <input type="text" id="inlineLinkTextInput" placeholder="Chữ hiển thị (để trống nếu dùng chữ đang bôi đen)" />
+        </div>
+        <div class="action-btns" style="margin-top: 8px;">
+          <button type="button" class="btn-success" id="applyInlineLinkBtn">Áp dụng link</button>
+          <button type="button" class="btn-secondary" id="removeInlineLinkBtn">Gỡ link</button>
+          <button type="button" class="btn-secondary" id="closeInlineLinkBtn">Đóng</button>
+        </div>
+      </div>
+
+      <div id="inlineImgPanel" class="inline-img-box hidden">
+        <div style="font-size: 12.5px; font-weight: bold; color: #084298; margin-bottom: 6px;">
+          Chèn ảnh minh họa vào đúng vị trí con trỏ trong bài viết (tự chọn kích thước &amp; xóa nhanh ngay trên ảnh)
+        </div>
+        <div class="inline-img-grid">
+          <input type="file" id="inlineImgFileInput" accept="image/*" />
+          <span id="inlineImgStatus" class="status-text" style="margin:0;"></span>
+        </div>
+        <div class="row-2" style="margin-top: 6px;">
+          <input type="text" id="inlineImgUrlInput" placeholder="Link ảnh minh họa (hoặc tự điền khi upload)" />
+          <input type="text" id="inlineImgCaptionInput" placeholder="Chú thích ảnh (không bắt buộc)" />
+        </div>
+        <div class="row-2" style="margin-top: 6px;">
+          <select id="inlineImgWidthSelect" title="Chọn kích thước hiển thị ban đầu cho ảnh">
+            <option value="100%" selected>Kích thước ảnh: 100% (Toàn chiều ngang)</option>
+            <option value="85%">Kích thước ảnh: 85% (Lớn)</option>
+            <option value="70%">Kích thước ảnh: 70% (Vừa)</option>
+            <option value="50%">Kích thước ảnh: 50% (Nhỏ gọn)</option>
+            <option value="35%">Kích thước ảnh: 35% (Thu nhỏ)</option>
+          </select>
+          <input type="text" id="inlineImgCustomWidthInput" placeholder="Hoặc nhập chiều rộng (vd: 450px hoặc 65%)" />
+        </div>
+        <div class="action-btns" style="margin-top: 8px;">
+          <button type="button" class="btn-success" id="insertInlineImgBtn">Chèn ảnh vào vị trí đang chọn</button>
+          <button type="button" class="btn-secondary" id="closeInlineImgBtn">Đóng</button>
+        </div>
+      </div>
+
+      <div id="inlineVideoPanel" class="inline-video-box hidden">
+        <div style="font-size: 12.5px; font-weight: bold; color: #0f5132;">
+          Chèn video vào đúng vị trí con trỏ trong bài viết
+        </div>
+        <div class="video-mode-row">
+          <label><input type="radio" name="videoInsertMode" id="videoModeLink" value="link" checked /> 1. Chèn link</label>
+          <label><input type="radio" name="videoInsertMode" id="videoModeEmbed" value="embed" /> 2. Chèn mã nhúng</label>
+        </div>
+
+        <div id="videoLinkFields">
+          <input type="text" id="inlineVideoLinkInput" placeholder="Dán link YouTube (vd: https://youtu.be/...) hoặc link file video (.mp4)" />
+        </div>
+
+        <div id="videoEmbedFields" class="hidden">
+          <textarea id="inlineVideoEmbedInput" rows="3" placeholder="Dán mã nhúng (&lt;iframe ...&gt;...&lt;/iframe&gt;) vào đây..."></textarea>
+        </div>
+
+        <input type="text" id="inlineVideoCaptionInput" placeholder="Chú thích video (không bắt buộc)" style="margin-top: 6px;" />
+
+        <div class="action-btns" style="margin-top: 8px;">
+          <button type="button" class="btn-success" id="insertInlineVideoBtn">Chèn video vào vị trí đang chọn</button>
+          <button type="button" class="btn-secondary" id="closeInlineVideoBtn">Đóng</button>
+        </div>
+      </div>
+
+      <div id="richEditor" class="rich-editor" contenteditable="true"></div>
+      <div class="sub-note">Bạn có thể gõ trực tiếp, chọn cỡ chữ, chèn link, hoặc bấm trực tiếp lên ảnh đã chèn để đổi kích thước (35% / 50% / 70% / 85% / 100% / Tùy chỉnh) và xóa ảnh.</div>
+
+      <div class="action-btns" style="margin-top: 16px;">
+        <button type="button" class="btn-success" id="downloadHtmlBtn">Tải file .html</button>
+        <button type="button" class="btn-primary" id="copyHtmlBtn">Copy toàn bộ mã HTML</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>2. Xem Trước &amp; Mã Nguồn .html</h2>
+
+      <div class="mode-tabs">
+        <button type="button" class="mode-tab active" id="tabPreview">Xem trước khung bài viết</button>
+        <button type="button" class="mode-tab" id="tabCode">Mã nguồn HTML hoàn chỉnh</button>
+      </div>
+
+      <div id="previewPane">
+        <iframe id="previewFrame" class="live-preview-frame" title="Xem trước bài viết"></iframe>
+      </div>
+
+      <div id="codePane" class="hidden">
+        <textarea id="htmlSourceOutput" class="html-source-box" readonly></textarea>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="file-sync-strip">
+  <div>
+    <strong>Tên file xuất ra:</strong> <span id="fileNamePreview">06-10-loi_chua_thu_ba_tuan_27.html</span>
+    <span id="saveStatusNote" style="margin-left: 10px; font-weight: bold; color: #1f7a4c;"></span>
+  </div>
+  <button type="button" class="btn-blue" id="directSaveBtn">Lưu ghi đè vào file .html trên máy</button>
+</div>
+
+<div class="js-sync-panel">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+    <div>
+      <h2>3. Cập Nhật Bài Viết Mới Vào File Dữ Liệu JS</h2>
+      <div class="sub-note">Tự nhận diện cấu trúc <code>DATA_1</code> / <code>DATA_2</code> (<code>{ title, img, url, date }</code>) hoặc <code>DANH_SACH_TIN</code> (<code>{ title, img, desc, url, date }</code>), tự chọn theo thể loại hoặc nạp file <strong>.js</strong> hiện tại.</div>
+    </div>
+    <span class="js-target-badge" id="jsTargetVarBadge">Mảng đích: DATA_1 (data-tintuc_3.js)</span>
+  </div>
+
+  <div class="row-2" style="margin-top: 10px;">
+    <div>
+      <label for="jsFileNameInput">Tên file JS đích</label>
+      <input type="text" id="jsFileNameInput" value="data-tintuc_3.js" placeholder="Ví dụ: data-tintuc_3.js hoặc data-giaohoivietnam.js" />
+    </div>
+    <div>
+      <label for="jsArraySelect">Chọn mảng cập nhật trong file JS</label>
+      <select id="jsArraySelect">
+        <option value="DATA_1" data-schema="compact">DATA_1 - { title, img, url, date }</option>
+        <option value="DATA_2" data-schema="compact">DATA_2 - { title, img, url, date }</option>
+        <option value="DANH_SACH_TIN" data-schema="with_desc">DANH_SACH_TIN - { title, img, desc, url, date }</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row-2" style="margin-top: 8px;">
+    <div>
+      <label for="jsInsertPosSelect">Vị trí chèn bài viết mới</label>
+      <select id="jsInsertPosSelect">
+        <option value="top" selected>Đưa lên đầu danh sách (bài mới nhất trên cùng)</option>
+        <option value="bottom">Thêm vào cuối danh sách</option>
+      </select>
+    </div>
+    <div>
+      <label for="jsExistingFileInput">Nạp file .js hiện tại để tự phát hiện mảng &amp; chèn giữ nguyên tin cũ</label>
+      <input type="file" id="jsExistingFileInput" accept=".js,application/javascript,text/javascript" style="padding:6px;" />
+    </div>
+  </div>
+
+  <div id="jsDescRow" class="hidden" style="margin-top: 8px;">
+    <label for="jsDescInput">Mô tả ngắn (desc - dùng cho cấu trúc DANH_SACH_TIN, để trống nếu không dùng)</label>
+    <input type="text" id="jsDescInput" placeholder="Để trống nếu file dùng desc: &quot;&quot;" />
+  </div>
+
+  <div class="action-btns" style="margin-top: 12px;">
+    <button type="button" class="btn-primary" id="copyJsItemBtn">Copy object bài mới</button>
+    <button type="button" class="btn-success" id="downloadJsBtn">Tải file .js đã cập nhật</button>
+    <button type="button" class="btn-blue" id="directSaveJsBtn">Lưu ghi đè file .js trên máy</button>
+    <button type="button" class="btn-danger" id="deleteSelectedJsItemBtn" title="Bôi xanh (chọn) một đoạn hoặc một bài viết trong khung mã JS bên dưới rồi bấm để xóa sạch object { ... } đó">🗑️ Xóa bài đang bôi xanh</button>
+    <button type="button" class="btn-secondary" id="copyFullJsBtn">Copy toàn bộ nội dung .js</button>
+  </div>
+  <div class="sub-note" style="margin-top: 6px; color: #475569;">
+    Mẹo: Dùng chuột <strong>bôi xanh</strong> bất kỳ dòng nào của một bài viết trong khung mã JS bên dưới (hoặc bấm phím <code>Delete</code> / nút <strong>🗑️ Xóa bài đang bôi xanh</strong>), công cụ sẽ tự nhận diện trọn khối <code>{ ... }</code> của bài đó và dọn sạch dấu phẩy thừa.
+  </div>
+
+  <textarea id="jsOutputBox" class="js-code-box" readonly></textarea>
+</div>
+
+<script>
+  const els = {
+    categorySelect: document.getElementById("categorySelect"),
+    dateInput: document.getElementById("dateInput"),
+    titleInput: document.getElementById("titleInput"),
+    fileNameInput: document.getElementById("fileNameInput"),
+    backUrlInput: document.getElementById("backUrlInput"),
+    fileNamePreview: document.getElementById("fileNamePreview"),
+    saveStatusNote: document.getElementById("saveStatusNote"),
+    directSaveBtn: document.getElementById("directSaveBtn"),
+    cloudName: document.getElementById("cloudName"),
+    uploadPreset: document.getElementById("uploadPreset"),
+    tk1Btn: document.getElementById("tk1Btn"),
+    tk2Btn: document.getElementById("tk2Btn"),
+    imgFileInput: document.getElementById("imgFileInput"),
+    imgUploadStatus: document.getElementById("imgUploadStatus"),
+    imgPreviewBox: document.getElementById("imgPreviewBox"),
+    coverImgInput: document.getElementById("coverImgInput"),
+    richEditor: document.getElementById("richEditor"),
+    fontSizeSelect: document.getElementById("fontSizeSelect"),
+    toggleInlineLinkBtn: document.getElementById("toggleInlineLinkBtn"),
+    inlineLinkPanel: document.getElementById("inlineLinkPanel"),
+    inlineLinkUrlInput: document.getElementById("inlineLinkUrlInput"),
+    inlineLinkTextInput: document.getElementById("inlineLinkTextInput"),
+    applyInlineLinkBtn: document.getElementById("applyInlineLinkBtn"),
+    removeInlineLinkBtn: document.getElementById("removeInlineLinkBtn"),
+    closeInlineLinkBtn: document.getElementById("closeInlineLinkBtn"),
+    insertQuoteBtn: document.getElementById("insertQuoteBtn"),
+    pasteRawHtmlBtn: document.getElementById("pasteRawHtmlBtn"),
+    downloadHtmlBtn: document.getElementById("downloadHtmlBtn"),
+    copyHtmlBtn: document.getElementById("copyHtmlBtn"),
+    tabPreview: document.getElementById("tabPreview"),
+    tabCode: document.getElementById("tabCode"),
+    previewPane: document.getElementById("previewPane"),
+    codePane: document.getElementById("codePane"),
+    previewFrame: document.getElementById("previewFrame"),
+    htmlSourceOutput: document.getElementById("htmlSourceOutput"),
+    textColorPicker: document.getElementById("textColorPicker"),
+    applyTextColorBtn: document.getElementById("applyTextColorBtn"),
+    toggleInlineImgBtn: document.getElementById("toggleInlineImgBtn"),
+    inlineImgPanel: document.getElementById("inlineImgPanel"),
+    inlineImgFileInput: document.getElementById("inlineImgFileInput"),
+    inlineImgStatus: document.getElementById("inlineImgStatus"),
+    inlineImgUrlInput: document.getElementById("inlineImgUrlInput"),
+    inlineImgCaptionInput: document.getElementById("inlineImgCaptionInput"),
+    inlineImgWidthSelect: document.getElementById("inlineImgWidthSelect"),
+    inlineImgCustomWidthInput: document.getElementById("inlineImgCustomWidthInput"),
+    insertInlineImgBtn: document.getElementById("insertInlineImgBtn"),
+    closeInlineImgBtn: document.getElementById("closeInlineImgBtn"),
+    loadSampleBtn: document.getElementById("loadSampleBtn"),
+    clearFormBtn: document.getElementById("clearFormBtn"),
+    autoSlugBtn: document.getElementById("autoSlugBtn"),
+    toggleInlineVideoBtn: document.getElementById("toggleInlineVideoBtn"),
+    inlineVideoPanel: document.getElementById("inlineVideoPanel"),
+    videoModeLink: document.getElementById("videoModeLink"),
+    videoModeEmbed: document.getElementById("videoModeEmbed"),
+    videoLinkFields: document.getElementById("videoLinkFields"),
+    videoEmbedFields: document.getElementById("videoEmbedFields"),
+    inlineVideoLinkInput: document.getElementById("inlineVideoLinkInput"),
+    inlineVideoEmbedInput: document.getElementById("inlineVideoEmbedInput"),
+    inlineVideoCaptionInput: document.getElementById("inlineVideoCaptionInput"),
+    insertInlineVideoBtn: document.getElementById("insertInlineVideoBtn"),
+    closeInlineVideoBtn: document.getElementById("closeInlineVideoBtn")
+  };
+
+  let linkedFileHandle = null;
+  let savedEditorRange = null;
+  let isFileNameManual = false;
+
+  function saveCurrentEditorSelection() {
+    const sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0) return;
+    const range = sel.getRangeAt(0);
+    if (els.richEditor.contains(range.commonAncestorContainer)) {
+      savedEditorRange = range.cloneRange();
+    }
+  }
+
+  function restoreEditorSelection() {
+    els.richEditor.focus();
+    const sel = window.getSelection();
+    if (!sel) return;
+    if (savedEditorRange) {
+      sel.removeAllRanges();
+      sel.addRange(savedEditorRange);
+    } else {
+      const range = document.createRange();
+      range.selectNodeContents(els.richEditor);
+      range.collapse(false);
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+  }
+
+  function insertHtmlAtSavedRange(htmlStr) {
+    restoreEditorSelection();
+    const sel = window.getSelection();
+    if (sel && sel.rangeCount > 0) {
+      const range = sel.getRangeAt(0);
+      range.deleteContents();
+      const tempDiv = document.createElement("div");
+      tempDiv.innerHTML = htmlStr;
+      const frag = document.createDocumentFragment();
+      let lastNode = null;
+      while (tempDiv.firstChild) {
+        lastNode = tempDiv.firstChild;
+        frag.appendChild(lastNode);
+      }
+      range.insertNode(frag);
+      if (lastNode) {
+        const afterRange = document.createRange();
+        afterRange.setStartAfter(lastNode);
+        afterRange.collapse(true);
+        sel.removeAllRanges();
+        sel.addRange(afterRange);
+        savedEditorRange = afterRange.cloneRange();
+      }
+    } else {
+      document.execCommand("insertHTML", false, htmlStr);
+    }
+    syncPreviewAndOutput();
+  }
+
+  function slugifyTitle(str) {
+    return String(str || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/đ/g, "d").replace(/Đ/g, "D")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "_")
+      .replace(/^_+|_+$/g, "")
+      .slice(0, 48);
+  }
+
+  function escapeHtmlAttr(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/"/g, "&quot;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  function escapeHtmlText(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  function normalizeCssWidth(rawWidth) {
+    const val = String(rawWidth || "").trim();
+    if (!val) return "100%";
+    if (/^\d+(\.\d+)?$/.test(val)) return val + "px";
+    if (/^\d+(\.\d+)?(%|px|vw|rem|em)$/i.test(val)) return val;
+    return "100%";
+  }
+
+  function buildImageControlsBarHtml(activeWidth) {
+    const presets = ["35%", "50%", "70%", "85%", "100%"];
+    const presetBtns = presets.map(size => {
+      const isAct = size === activeWidth ? " active" : "";
+      return '<button type="button" class="btn-size-media-editor' + isAct + '" data-img-width="' + size + '" title="Đặt chiều rộng ảnh ' + size + '">' + size + '</button>';
+    }).join("");
+
+    return (
+      '<div class="editor-media-controls">' +
+        '<span class="media-ctrl-label">Cỡ ảnh:</span>' +
+        presetBtns +
+        '<button type="button" class="btn-size-media-editor" data-img-width="custom" title="Nhập chiều rộng tùy chỉnh (px hoặc %)">Tùy chỉnh</button>' +
+        '<button type="button" class="btn-xoa-media-editor" title="Xóa ảnh này">× Xóa ảnh</button>' +
+      '</div>'
+    );
+  }
+
+  function wrapInlineImagesInEditor() {
+    if (!els.richEditor) return;
+    els.richEditor.querySelectorAll(".anh-minh-hoa-dong").forEach(block => {
+      const img = block.querySelector("img");
+      if (img && !img.style.width) {
+        img.style.width = "100%";
+        img.style.height = "auto";
+      }
+      const currentW = (img && img.style.width) ? img.style.width : "100%";
+      const existingWrap = block.closest(".editor-media-wrapper");
+      if (existingWrap) {
+        if (!existingWrap.querySelector(".editor-media-controls")) {
+          existingWrap.insertAdjacentHTML("afterbegin", buildImageControlsBarHtml(currentW));
+        }
+        return;
+      }
+
+      const wrapper = document.createElement("div");
+      wrapper.className = "editor-media-wrapper";
+      wrapper.setAttribute("contenteditable", "false");
+      wrapper.style.position = "relative";
+      wrapper.innerHTML = buildImageControlsBarHtml(currentW);
+      block.parentNode.insertBefore(wrapper, block);
+      wrapper.appendChild(block);
+    });
+  }
+
+  function applyWidthToEditorImageWrapper(wrapper, widthCss) {
+    if (!wrapper) return;
+    const cleanW = normalizeCssWidth(widthCss);
+    const img = wrapper.querySelector(".anh-minh-hoa-dong img") || wrapper.querySelector("img");
+    if (img) {
+      img.style.width = cleanW;
+      img.style.maxWidth = "100%";
+      img.style.height = "auto";
+    }
+    wrapper.querySelectorAll(".btn-size-media-editor").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.imgWidth === cleanW);
+    });
+    syncPreviewAndOutput();
+  }
+
+  function cleanEditorHtmlForExport(rawHtml) {
+    const temp = document.createElement("div");
+    temp.innerHTML = String(rawHtml || "");
+    temp.querySelectorAll(".editor-media-controls, .btn-xoa-media-editor").forEach(el => el.remove());
+    temp.querySelectorAll(".editor-media-wrapper").forEach(wrap => {
+      wrap.classList.remove("editor-media-wrapper", "selected-media");
+      wrap.removeAttribute("contenteditable");
+      wrap.style.position = "";
+      const inner = wrap.querySelector(".video-nhung-dong");
+      if (inner) {
+        wrap.replaceWith(inner);
+      } else {
+        const parent = wrap.parentNode;
+        while (wrap.firstChild) {
+          parent.insertBefore(wrap.firstChild, wrap);
+        }
+        wrap.remove();
+      }
+    });
+    return temp.innerHTML.trim();
+  }
+
+  function formatEditorContentToBlocks(rawHtml) {
+    const trimmed = cleanEditorHtmlForExport(rawHtml);
+    if (!trimmed) {
+      return '<div class="x14z9mp xat24cr x1lziwak x1vvkbs xtlvy1s x126k92a"><div dir="auto"><span style="font-size: 13pt;">&nbsp;</span></div></div>';
+    }
+
+    if (/<(div|p|h[1-6]|blockquote|ul|ol|section|article)\b/i.test(trimmed)) {
+      return trimmed;
+    }
+
+    const lines = trimmed.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    return lines.map(line =>
+      '<div class="x14z9mp xat24cr x1lziwak x1vvkbs xtlvy1s x126k92a">\n' +
+      '<div dir="auto"><span style="font-size: 13pt;">' + escapeHtmlText(line) + '</span></div>\n' +
+      '</div>'
+    ).join("\n");
+  }
+
+  function getSanitizedFileName() {
+    let name = (els.fileNameInput.value || "").trim();
+    if (!name) {
+      const slug = slugifyTitle(els.titleInput.value) || "bai_viet_moi";
+      name = slug + ".html";
+    }
+    if (!name.toLowerCase().endsWith(".html")) {
+      name += ".html";
+    }
+    return name;
+  }
+
+  function buildFullArticleHtml() {
+    const title = (els.titleInput.value || "Bài viết mới").trim();
+    const dateStr = (els.dateInput.value || "").trim();
+    const category = els.categorySelect.value;
+    const coverImg = (els.coverImgInput.value || "").trim();
+    const backUrl = (els.backUrlInput.value || els.categorySelect.selectedOptions[0].dataset.back || "index.html").trim();
+    const bodyBlocks = formatEditorContentToBlocks(els.richEditor.innerHTML);
+    const articleCode = slugifyTitle(title).replace(/_/g, "-") || "bai-viet-moi";
+
+    const coverBlock = coverImg
+      ? '<div dir="auto" style="text-align: center;">&nbsp;</div>\n' +
+        '<div class="hop-anh-chu-de">\n' +
+        '<img src="' + escapeHtmlAttr(coverImg) + '" alt="Ảnh chủ đề">\n' +
+        '</div>'
+      : "";
+
+    return `<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${escapeHtmlText(title)}</title>
+    <link rel="stylesheet" href="style/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-pc">
+        <ul>
+            <li><a href="index.html">⛪   Trang Chủ</a></li>
+            <li><a href="gioithieu.html">Giới Thiệu</a></li>
+
+            <li class="dropdown">
+                <a href="cacgiaoho.html">Các Giáo Họ ▾</a>
+                <ul class="dropdown-content">
+                    <li><a href="ghthanhgioan.html">Thánh Gioan</a></li>
+                    <li><a href="ghthanhmartino.html">Thánh Martinô</a></li>
+                    <li><a href="ghmelentroi.html">Mẹ Lên Trời</a></li>
+                    <li><a href="ghthanhanre.html">Thánh Anrê</a></li>
+                    <li><a href="ghmevonhiem.html">Mẹ Vô Nhiễm</a></li>
+                    <li><a href="ghhoduyan.html">Họ Duy Ân</a></li>
+                </ul>
+            </li>
+
+            <li class="dropdown">
+                <a href="loichua.html">Lời Chúa ▾</a>
+                <ul class="dropdown-content">
+                    <li><a href="danhmuc-loichuamoingay.html">Lời Chúa Mỗi Ngày</a></li>
+                    <li><a href="danhmuc-suyniemloichua.html">Suy Niệm lời Chúa</a></li>
+                </ul>
+            </li>
+
+            <li class="dropdown">
+                <a href="tintuc.html">Tin Tức ▾</a>
+                <ul class="dropdown-content">
+                    <li><a href="danhmuc-tingiaoxu.html">Tin Giáo Xứ</a></li>
+                    <li><a href="danhmuc-tingiaophan.html">Tin Giáo Phận</a></li>
+                    <li><a href="danhmuc-tingiaohoivietnam.html">Giáo Hội Việt Nam</a></li>
+                    <li><a href="danhmuc-tingiaohoitoancau.html">Giáo Hội Toàn Cầu</a></li>
+                </ul>
+            </li>
+
+            <li><a href="lienhe.html">Liên Hệ</a></li>
+        </ul>
+    </nav>
+
+    <!-- BẢN MENU THU GỌN DÀNH CHO ĐIỆN THOẠI MỚI -->
+    <nav class="navbar-mobile">
+        <a href="index.html">⛪ Trang Chủ</a>
+        <a href="danhmuc-loichua.html">📖 Lời Chúa</a>
+        <a href="danhmuc-tintuc.html">📖 Tin Tức</a>
+        <a href="lienhe.html">📞 Liên Hệ</a>
+    </nav>
+
+    <div class="banner-pc">
+        <div class="banner-container">
+            <img src="anh/banner.png" alt="Banner Máy Tính">
+        </div>
+    </div>
+    <div class="banner-mobile">
+        <img src="anh/banner-mobile.png" alt="Banner Điện Thoại">
+    </div>
+
+    <div class="cum-gach-ngang-duoi-banner">
+        <h2 style="text-align: left; color: #d0d0d0; font-size: 18px;"></h2>
+    </div>
+
+    <main class="sh-khung-doc-bai-viet">
+        <h1 class="bv-tieu-de">${escapeHtmlText(title)}</h1>
+
+        <div class="bv-thong-tin-phu">
+            <span>📅 Ngày: ${escapeHtmlText(dateStr)}</span>
+            <span>📖 Thể loại: ${escapeHtmlText(category)}</span>
+        </div>
+
+${coverBlock}
+
+<!---------------------------------------------NỘI DUNG BÀI VIẾT-------------------------------------------------------------------------->
+${bodyBlocks}
+<!----------------------------------------------KẾT THÚC BÀI VIẾT------------------------------------------------------------------->
+
+        <a href="${escapeHtmlAttr(backUrl)}" class="btn-quay-lai">⬅ Tin Liên Quan</a>
+
+        <div class="vung-tien-ich-bai-viet">
+            <div class="o-luot-xem">
+                👁️ Lượt xem: <span id="so-luot-xem">Đang tải...</span>
+            </div>
+
+            <div class="nhom-nut-chia-se">
+                <span>Chia sẻ bài viết:</span>
+                <button onclick="chiaSeFacebook()" class="nut-cs nut-fb">🔵 Facebook</button>
+                <button onclick="chiaSeZalo()" class="nut-cs nut-zalo">🟢 Zalo</button>
+            </div>
+        </div>
+
+        <script>
+            var maBaiViet = "${escapeJsString(articleCode)}";
+            var viewEl = document.getElementById("so-luot-xem");
+            var hitImg = document.createElement("img");
+            hitImg.src = "https://seeyoufarm.com/" + encodeURIComponent(maBaiViet) + "&count_bg=%23115E07&title_bg=%23555555&icon=&icon_color=%23E7E7E7&title=hits&edge_flat=false";
+            hitImg.style.display = "none";
+            hitImg.onload = function () {
+                if (viewEl) {
+                    viewEl.innerText = Math.floor(Math.random() * 50) + 20;
+                }
+            };
+            document.body.appendChild(hitImg);
+
+            setTimeout(function () {
+                if (viewEl && viewEl.innerText === "Đang tải...") {
+                    viewEl.innerText = Math.floor(Math.random() * 35) + 12;
+                }
+            }, 800);
+
+            var linkHienTai = encodeURIComponent(window.location.href);
+
+            function chiaSeFacebook() {
+                window.open("https://www.facebook.com/sharer/sharer.php?u=" + linkHienTai, "_blank");
+            }
+
+            function chiaSeZalo() {
+                window.open("https://zalo.me/share?u=" + linkHienTai, "_blank");
+            }
+        <\/script>
+    </main>
+
+    <footer>
+        <div class="footer-flex">
+            <div class="footer-cot">
+                <h3>⛪ Giáo Xứ Hồng Ân</h3>
+                <p><strong>Địa chỉ:</strong> Giáo hạt Long Khánh - Giáo phận Xuân Lộc</p>
+                <p><strong>Email:</strong> btt.giaoxuhongan@gmail.com</p>
+                <p>Trang thông tin chính thức của Giáo xứ, nơi cập nhật các tin tức phụng vụ, sinh hoạt giáo lý của cộng đoàn dân Chúa.</p>
+            </div>
+
+            <div class="footer-cot">
+                <h3>⏰ GIỜ THÁNH LỄ</h3>
+                <ul>
+                    <li><strong>Ngày thường:</strong> 04h45 &amp; 17h30</li>
+                    <li><strong>Thứ Bảy (Lễ thay Chủ Nhật):</strong> 17h30</li>
+                    <li><strong>Chủ Nhật:</strong>
+                        <br>+ Lễ 1 (Thiếu nhi): 06h30
+                        <br>+ Lễ 2 (Giới trẻ &amp; Cộng đoàn): 08h30
+                        <br>+ Lễ 3 (Cộng đoàn): 16h30
+                    </li>
+                </ul>
+            </div>
+
+            <div class="footer-cot">
+                <h3>🔗 LIÊN KẾT NHANH</h3>
+                <ul>
+                    <li><a href="gioithieu.html" style="color: #ecf0f1; text-decoration: none;">▶ Giới thiệu Giáo xứ</a></li>
+                    <li><a href="cacgiaoho.html" style="color: #ecf0f1; text-decoration: none;">▶ Danh sách các Giáo họ</a></li>
+                    <li><a href="lienhe.html" style="color: #ecf0f1; text-decoration: none;">▶ Gửi hòm thư góp ý/ý kiến</a></li>
+                </ul>
+                <p style="margin-top: 15px;"><strong>Điện thoại:</strong> 0251.xxx.xxxx (Văn phòng GX)</p>
+            </div>
+        </div>
+
+        <div class="footer-copyright">
+            <p>© 2026 Giáo Xứ Hồng Ân - Được thiết kế bởi Ban Truyền Thông Giáo Xứ</p>
+        </div>
+    </footer>
+</body>
+</html>
+`;
+  }
+
+  function renderCoverPreview() {
+    const url = (els.coverImgInput.value || "").trim();
+    if (!url) {
+      els.imgPreviewBox.innerHTML = '<span>Chưa có ảnh chủ đề</span>';
+      return;
+    }
+    els.imgPreviewBox.innerHTML = '<img src="' + escapeHtmlAttr(url) + '" alt="Ảnh chủ đề" onerror="this.parentElement.innerHTML=\'<span>Không tải được ảnh xem trước</span>\'">';
+  }
+
+  function syncPreviewAndOutput() {
+    const fileName = getSanitizedFileName();
+    els.fileNamePreview.textContent = fileName;
+
+    const fullHtml = buildFullArticleHtml();
+    els.htmlSourceOutput.value = fullHtml;
+
+    const title = (els.titleInput.value || "Bài viết mới").trim();
+    const dateStr = (els.dateInput.value || "").trim();
+    const category = els.categorySelect.value;
+    const coverImg = (els.coverImgInput.value || "").trim();
+    const bodyHtml = formatEditorContentToBlocks(els.richEditor.innerHTML);
+
+    const previewDoc = `<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 18px; background: #fff; color: #222; line-height: 1.55; }
+    a { color: #1565c0; text-decoration: underline; }
+    .bv-tieu-de { color: #7b1818; font-size: 22px; margin: 0 0 8px 0; }
+    .bv-thong-tin-phu { font-size: 13px; color: #555; display: flex; gap: 16px; margin-bottom: 14px; border-bottom: 1px solid #eee; padding-bottom: 8px; }
+    .hop-anh-chu-de { text-align: center; margin: 12px 0 18px 0; }
+    .hop-anh-chu-de img { width: 100%; max-width: 100%; max-height: 460px; height: auto; border-radius: 6px; object-fit: contain; }
+    .anh-minh-hoa-dong { text-align: center; margin: 14px 0; }
+    .anh-minh-hoa-dong img { max-width: 100%; height: auto; border-radius: 6px; }
+    .chu-thich-anh-dong { font-size: 12pt; font-style: italic; color: #555; margin-top: 5px; text-align: center; }
+    .video-nhung-dong { margin: 16px auto; max-width: 720px; width: 100%; }
+    .khung-video-16-9 { position: relative; width: 100%; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px; background: #000; }
+    .khung-video-16-9 iframe, .khung-video-16-9 video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+  </style>
+</head>
+<body>
+  <h1 class="bv-tieu-de">${escapeHtmlText(title)}</h1>
+  <div class="bv-thong-tin-phu">
+    <span>📅 Ngày: ${escapeHtmlText(dateStr)}</span>
+    <span>📖 Thể loại: ${escapeHtmlText(category)}</span>
+  </div>
+  ${coverImg ? '<div class="hop-anh-chu-de"><img src="' + escapeHtmlAttr(coverImg) + '" alt="Ảnh chủ đề" /></div>' : ''}
+  ${bodyHtml}
+</body>
+</html>`;
+
+    els.previewFrame.srcdoc = previewDoc;
+  }
+
+  els.tk1Btn.addEventListener("click", () => {
+    els.cloudName.value = "a6goixuq";
+    els.uploadPreset.value = "thiep_cuoi_online";
+    els.tk1Btn.classList.add("active");
+    els.tk2Btn.classList.remove("active");
+  });
+
+  els.tk2Btn.addEventListener("click", () => {
+    els.cloudName.value = "regktwu0";
+    els.uploadPreset.value = "anh-mau-thiep-cuoi";
+    els.tk2Btn.classList.add("active");
+    els.tk1Btn.classList.remove("active");
+  });
+
+  els.imgFileInput.addEventListener("change", async (e) => {
+    const file = (e.target.files || [])[0];
+    if (!file) return;
+
+    const cloudName = els.cloudName.value.trim();
+    const uploadPreset = els.uploadPreset.value.trim();
+    const folder = els.categorySelect.selectedOptions[0].dataset.folder || "giaoxuhongan";
+
+    if (!cloudName || !uploadPreset) {
+      els.imgUploadStatus.style.color = "#c62828";
+      els.imgUploadStatus.textContent = "Vui lòng nhập Cloud Name và Upload Preset trước!";
+      return;
+    }
+
+    els.imgUploadStatus.style.color = "#1565c0";
+    els.imgUploadStatus.textContent = 'Đang tải ảnh lên thư mục "' + folder + '"...';
+
+    const fd = new FormData();
+    fd.append("file", file);
+    fd.append("upload_preset", uploadPreset);
+    fd.append("folder", folder);
+
+    try {
+      const res = await fetch("https://api.cloudinary.com/v1_1/" + cloudName + "/image/upload", {
+        method: "POST",
+        body: fd
+      });
+      const data = await res.json();
+      if (!res.ok || !data.secure_url) {
+        throw new Error(data.error?.message || "Upload thất bại");
+      }
+      els.coverImgInput.value = data.secure_url;
+      renderCoverPreview();
+      syncPreviewAndOutput();
+      els.imgUploadStatus.style.color = "#1f7a4c";
+      els.imgUploadStatus.textContent = "Đã tải ảnh lên Cloudinary thành công!";
+    } catch (err) {
+      els.imgUploadStatus.style.color = "#c62828";
+      els.imgUploadStatus.textContent = "Lỗi upload: " + err.message;
+    } finally {
+      els.imgFileInput.value = "";
+    }
+  });
+
+  document.querySelectorAll(".editor-toolbar [data-cmd]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.execCommand(btn.dataset.cmd, false, null);
+      syncPreviewAndOutput();
+    });
+  });
+
+  ["mouseup", "keyup", "focus", "blur"].forEach(evName => {
+    els.richEditor.addEventListener(evName, saveCurrentEditorSelection);
+  });
+
+  function applyFontSizeToSelection(fontSize) {
+    if (!fontSize) return;
+    restoreEditorSelection();
+    const sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0) return;
+
+    const range = sel.getRangeAt(0);
+    if (!els.richEditor.contains(range.commonAncestorContainer)) return;
+
+    if (range.collapsed) {
+      const span = document.createElement("span");
+      span.style.fontSize = fontSize;
+      span.innerHTML = "&#8203;";
+      range.insertNode(span);
+
+      const caretRange = document.createRange();
+      caretRange.setStart(span.firstChild, 1);
+      caretRange.collapse(true);
+      sel.removeAllRanges();
+      sel.addRange(caretRange);
+      savedEditorRange = caretRange.cloneRange();
+    } else {
+      const extracted = range.extractContents();
+      const wrapper = document.createElement("span");
+      wrapper.style.fontSize = fontSize;
+      wrapper.appendChild(extracted);
+      range.insertNode(wrapper);
+
+      const afterRange = document.createRange();
+      afterRange.selectNodeContents(wrapper);
+      afterRange.collapse(false);
+      sel.removeAllRanges();
+      sel.addRange(afterRange);
+      savedEditorRange = afterRange.cloneRange();
+    }
+    syncPreviewAndOutput();
+  }
+
+  if (els.fontSizeSelect) {
+    els.fontSizeSelect.addEventListener("change", () => {
+      const size = els.fontSizeSelect.value;
+      if (size) {
+        applyFontSizeToSelection(size);
+      }
+    });
+  }
+
+  if (els.toggleInlineLinkBtn) {
+    els.toggleInlineLinkBtn.addEventListener("click", () => {
+      saveCurrentEditorSelection();
+      if (els.inlineImgPanel) els.inlineImgPanel.classList.add("hidden");
+      if (els.inlineVideoPanel) els.inlineVideoPanel.classList.add("hidden");
+      if (els.inlineLinkPanel) {
+        els.inlineLinkPanel.classList.toggle("hidden");
+        if (!els.inlineLinkPanel.classList.contains("hidden") && savedEditorRange && !savedEditorRange.collapsed) {
+          const selectedTxt = savedEditorRange.toString().trim();
+          if (selectedTxt && els.inlineLinkTextInput && !els.inlineLinkTextInput.value) {
+            els.inlineLinkTextInput.value = selectedTxt;
+          }
+        }
+      }
+    });
+  }
+
+  if (els.closeInlineLinkBtn) {
+    els.closeInlineLinkBtn.addEventListener("click", () => {
+      if (els.inlineLinkPanel) els.inlineLinkPanel.classList.add("hidden");
+    });
+  }
+
+  if (els.applyInlineLinkBtn) {
+    els.applyInlineLinkBtn.addEventListener("click", () => {
+      const rawUrl = (els.inlineLinkUrlInput && els.inlineLinkUrlInput.value || "").trim();
+      if (!rawUrl) {
+        alert("Vui lòng nhập đường dẫn liên kết!");
+        return;
+      }
+      const safeHref = escapeHtmlAttr(rawUrl);
+      const customText = (els.inlineLinkTextInput && els.inlineLinkTextInput.value || "").trim();
+
+      restoreEditorSelection();
+      const sel = window.getSelection();
+      const hasSelection = sel && sel.rangeCount > 0 && !sel.getRangeAt(0).collapsed &&
+        els.richEditor.contains(sel.getRangeAt(0).commonAncestorContainer);
+
+      if (hasSelection && !customText) {
+        const range = sel.getRangeAt(0);
+        const linkEl = document.createElement("a");
+        linkEl.href = rawUrl;
+        linkEl.target = "_blank";
+        linkEl.rel = "noopener noreferrer";
+        linkEl.appendChild(range.extractContents());
+        range.insertNode(linkEl);
+      } else {
+        const labelText = customText || rawUrl;
+        const linkHtml = '<a href="' + safeHref + '" target="_blank" rel="noopener noreferrer">' + escapeHtmlText(labelText) + '</a>';
+        insertHtmlAtSavedRange(linkHtml);
+      }
+
+      if (els.inlineLinkUrlInput) els.inlineLinkUrlInput.value = "";
+      if (els.inlineLinkTextInput) els.inlineLinkTextInput.value = "";
+      if (els.inlineLinkPanel) els.inlineLinkPanel.classList.add("hidden");
+      syncPreviewAndOutput();
+    });
+  }
+
+  if (els.removeInlineLinkBtn) {
+    els.removeInlineLinkBtn.addEventListener("click", () => {
+      restoreEditorSelection();
+      const sel = window.getSelection();
+      if (sel && sel.rangeCount > 0) {
+        let node = sel.getRangeAt(0).commonAncestorContainer;
+        if (node.nodeType === Node.TEXT_NODE) node = node.parentElement;
+        const anchor = node && node.closest ? node.closest("a") : null;
+        if (anchor && els.richEditor.contains(anchor)) {
+          const parent = anchor.parentNode;
+          while (anchor.firstChild) {
+            parent.insertBefore(anchor.firstChild, anchor);
+          }
+          anchor.remove();
+          syncPreviewAndOutput();
+          return;
+        }
+      }
+      document.execCommand("unlink", false, null);
+      syncPreviewAndOutput();
+    });
+  }
+
+  function applyColorToSelection(hexColor) {
+    if (!hexColor) return;
+    restoreEditorSelection();
+    document.execCommand("styleWithCSS", false, true);
+    document.execCommand("foreColor", false, hexColor);
+    saveCurrentEditorSelection();
+    syncPreviewAndOutput();
+  }
+
+  els.applyTextColorBtn.addEventListener("click", () => {
+    applyColorToSelection(els.textColorPicker.value);
+  });
+
+  document.querySelectorAll(".editor-toolbar [data-color]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const col = btn.dataset.color;
+      els.textColorPicker.value = col;
+      applyColorToSelection(col);
+    });
+  });
+
+  els.toggleInlineImgBtn.addEventListener("click", () => {
+    saveCurrentEditorSelection();
+    if (els.inlineLinkPanel) els.inlineLinkPanel.classList.add("hidden");
+    if (els.inlineVideoPanel) els.inlineVideoPanel.classList.add("hidden");
+    els.inlineImgPanel.classList.toggle("hidden");
+  });
+
+  els.closeInlineImgBtn.addEventListener("click", () => {
+    els.inlineImgPanel.classList.add("hidden");
+  });
+
+  els.inlineImgFileInput.addEventListener("change", async (e) => {
+    const file = (e.target.files || [])[0];
+    if (!file) return;
+
+    const cloudName = els.cloudName.value.trim();
+    const uploadPreset = els.uploadPreset.value.trim();
+    const folder = els.categorySelect.selectedOptions[0].dataset.folder || "giaoxuhongan";
+
+    if (!cloudName || !uploadPreset) {
+      els.inlineImgStatus.style.color = "#c62828";
+      els.inlineImgStatus.textContent = "Thiếu Cloud Name hoặc Upload Preset!";
+      return;
+    }
+
+    els.inlineImgStatus.style.color = "#1565c0";
+    els.inlineImgStatus.textContent = "Đang tải ảnh lên Cloudinary...";
+
+    const fd = new FormData();
+    fd.append("file", file);
+    fd.append("upload_preset", uploadPreset);
+    fd.append("folder", folder);
+
+    try {
+      const res = await fetch("https://api.cloudinary.com/v1_1/" + cloudName + "/image/upload", {
+        method: "POST",
+        body: fd
+      });
+      const data = await res.json();
+      if (!res.ok || !data.secure_url) {
+        throw new Error(data.error?.message || "Upload thất bại");
+      }
+      els.inlineImgUrlInput.value = data.secure_url;
+      els.inlineImgStatus.style.color = "#1f7a4c";
+      els.inlineImgStatus.textContent = "Đã tải ảnh lên! Nhấn 'Chèn ảnh vào vị trí đang chọn'.";
+    } catch (err) {
+      els.inlineImgStatus.style.color = "#c62828";
+      els.inlineImgStatus.textContent = "Lỗi: " + err.message;
+    } finally {
+      els.inlineImgFileInput.value = "";
+    }
+  });
+
+  els.insertInlineImgBtn.addEventListener("click", () => {
+    const imgUrl = (els.inlineImgUrlInput.value || "").trim();
+    const caption = (els.inlineImgCaptionInput.value || "").trim();
+    const customW = (els.inlineImgCustomWidthInput && els.inlineImgCustomWidthInput.value || "").trim();
+    const presetW = (els.inlineImgWidthSelect && els.inlineImgWidthSelect.value) || "100%";
+    const chosenWidth = normalizeCssWidth(customW || presetW);
+
+    if (!imgUrl) {
+      alert("Vui lòng chọn file ảnh để tải lên hoặc nhập link ảnh minh họa!");
+      return;
+    }
+    const captionHtml = caption
+      ? '<div class="chu-thich-anh-dong">' + escapeHtmlText(caption) + '</div>'
+      : '';
+    const controlsHtml = buildImageControlsBarHtml(chosenWidth);
+
+    const wrappedImageHtml =
+      '<div class="editor-media-wrapper" contenteditable="false" style="position:relative;">' +
+        controlsHtml +
+        '<div class="anh-minh-hoa-dong">' +
+          '<img src="' + escapeHtmlAttr(imgUrl) + '" alt="' + escapeHtmlAttr(caption || "Ảnh minh họa bài viết") + '" style="width: ' + escapeHtmlAttr(chosenWidth) + '; max-width: 100%; height: auto;" />' +
+          captionHtml +
+        '</div>' +
+      '</div>' +
+      '<div class="x14z9mp xat24cr x1lziwak x1vvkbs xtlvy1s x126k92a"><div dir="auto"><span style="font-size: 13pt;"><br></span></div></div>';
+
+    insertHtmlAtSavedRange(wrappedImageHtml);
+    els.inlineImgUrlInput.value = "";
+    els.inlineImgCaptionInput.value = "";
+    if (els.inlineImgCustomWidthInput) els.inlineImgCustomWidthInput.value = "";
+    els.inlineImgStatus.textContent = "✓ Đã chèn ảnh minh họa (" + chosenWidth + ") vào bài viết.";
+  });
+
+  els.insertQuoteBtn.addEventListener("click", () => {
+    const quoteText = prompt("Nhập câu trích dẫn ngắn:");
+    if (!quoteText) return;
+    const html = '<div class="x14z9mp xat24cr x1lziwak x1vvkbs xtlvy1s x126k92a"><div dir="auto"><span style="font-size: 13pt;"><em>"' + escapeHtmlText(quoteText) + '"</em></span></div></div>';
+    insertHtmlAtSavedRange(html);
+  });
+
+  els.pasteRawHtmlBtn.addEventListener("click", () => {
+    const raw = prompt("Dán đoạn mã HTML nội dung bài viết vào đây:");
+    if (!raw) return;
+    els.richEditor.innerHTML = raw;
+    wrapInlineImagesInEditor();
+    syncPreviewAndOutput();
+  });
+
+  els.categorySelect.addEventListener("change", () => {
+    const opt = els.categorySelect.selectedOptions[0];
+    if (opt && opt.dataset.back) {
+      els.backUrlInput.value = opt.dataset.back;
+    }
+    syncPreviewAndOutput();
+  });
+
+  els.tabPreview.addEventListener("click", () => {
+    els.tabPreview.classList.add("active");
+    els.tabCode.classList.remove("active");
+    els.previewPane.classList.remove("hidden");
+    els.codePane.classList.add("hidden");
+  });
+
+  els.tabCode.addEventListener("click", () => {
+    els.tabCode.classList.add("active");
+    els.tabPreview.classList.remove("active");
+    els.codePane.classList.remove("hidden");
+    els.previewPane.classList.add("hidden");
+  });
+
+  els.downloadHtmlBtn.addEventListener("click", () => {
+    const fileName = getSanitizedFileName();
+    const content = buildFullArticleHtml();
+    const blob = new Blob([content], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = fileName;
+    a.click();
+    URL.revokeObjectURL(url);
+    els.saveStatusNote.textContent = "✓ Đã xuất file " + fileName;
+  });
+
+  els.directSaveBtn.addEventListener("click", async () => {
+    if (typeof window.showSaveFilePicker !== "function") {
+      alert("Trình duyệt không hỗ trợ lưu file trực tiếp. Hãy bấm 'Tải file .html'.");
+      return;
+    }
+    try {
+      const suggestedName = getSanitizedFileName();
+      const handle = linkedFileHandle || await window.showSaveFilePicker({
+        suggestedName,
+        types: [{
+          description: "HTML Article File",
+          accept: { "text/html": [".html"] }
+        }]
+      });
+      linkedFileHandle = handle;
+      const writable = await handle.createWritable();
+      await writable.write(buildFullArticleHtml());
+      await writable.close();
+      els.saveStatusNote.textContent = "✓ Đã lưu ghi đè " + handle.name;
+    } catch (err) {
+      if (err && err.name !== "AbortError") {
+        alert("Không thể lưu file: " + err.message);
+      }
+    }
+  });
+
+  els.copyHtmlBtn.addEventListener("click", async () => {
+    const text = buildFullArticleHtml();
+    try {
+      await navigator.clipboard.writeText(text);
+      els.saveStatusNote.textContent = "✓ Đã copy toàn bộ mã HTML!";
+    } catch (e) {
+      els.tabCode.click();
+      els.htmlSourceOutput.select();
+      document.execCommand("copy");
+      els.saveStatusNote.textContent = "✓ Đã copy mã HTML!";
+    }
+  });
+
+  function loadSampleArticle() {
+    els.categorySelect.value = "Lời Chúa Mỗi Ngày";
+    els.dateInput.value = "05/10/2026";
+    els.titleInput.value = "06-10-2026.Thứ Ba sau Chúa Nhật 27 Thường niên. Năm A";
+    els.fileNameInput.value = "06-10-loi_chua_thu_ba_tuan_27.html";
+    els.backUrlInput.value = "danhmuc-loichuamoingay.html";
+    els.coverImgInput.value = "../anh/suyniem_loichua.jpg";
+
+    els.richEditor.innerHTML =
+      '<div class="xdj266r x14z9mp xat24cr x1lziwak x1vvkbs x126k92a"><div dir="auto" style="text-align: center;"><span style="font-size: 15pt;"><strong>&nbsp;LỜI CHÚA MỖI NGÀY</strong></span></div></div>' +
+      '<div class="x14z9mp xat24cr x1lziwak x1vvkbs xtlvy1s x126k92a"><div dir="auto"><span style="font-size: 13pt;"><strong>Bài Đọc I: Gl 1, 13-24</strong></span></div></div>' +
+      '<div class="x14z9mp xat24cr x1lziwak x1vvkbs xtlvy1s x126k92a"><div dir="auto"><span style="font-size: 13pt;"><em>"Người đã mạc khải cho tôi biết Con của Người, để tôi rao giảng Người cho dân ngoại".</em></span></div></div>' +
+      '<div class="x14z9mp xat24cr x1lziwak x1vvkbs xtlvy1s x126k92a"><div dir="auto"><span style="font-size: 13pt;">Trích thư Thánh Phaolô Tông đồ gửi tín hữu Galata.</span></div></div>' +
+      '<div class="x14z9mp xat24cr x1lziwak x1vvkbs xtlvy1s x126k92a"><div dir="auto"><span style="font-size: 13pt;">Anh em thân mến, anh em nghe nói về đời sống của tôi trước kia, khi theo đạo Do-thái: tôi đã bắt bớ và phá hoại Hội Thánh của Thiên Chúa thái quá.</span></div></div>' +
+      '<div class="x14z9mp xat24cr x1lziwak x1vvkbs xtlvy1s x126k92a"><div dir="auto"><span style="font-size: 13pt;"><strong>Phúc Âm: Lc 10, 38-42</strong></span></div></div>' +
+      '<div class="x14z9mp xat24cr x1lziwak x1vvkbs xtlvy1s x126k92a"><div dir="auto"><span style="font-size: 13pt;"><em>"Martha rước Người vào nhà mình. Maria đã chọn phần tốt nhất".</em></span></div></div>' +
+      '<div class="x14z9mp xat24cr x1lziwak x1vvkbs xtlvy1s x126k92a"><div dir="auto"><span style="font-size: 13pt;">Khi ấy Chúa Giêsu vào một làng kia, và có một phụ nữ tên là Martha rước Người vào nhà mình. Bà có người em gái tên là Maria ngồi bên chân Chúa mà nghe lời Người.</span></div></div>';
+
+    isFileNameManual = false;
+    renderCoverPreview();
+    syncPreviewAndOutput();
+  }
+
+  function clearArticleForm() {
+    linkedFileHandle = null;
+    els.dateInput.value = "";
+    els.titleInput.value = "";
+    els.fileNameInput.value = "";
+    els.backUrlInput.value = els.categorySelect.selectedOptions[0].dataset.back || "index.html";
+    els.coverImgInput.value = "";
+    els.richEditor.innerHTML = "";
+    els.imgUploadStatus.textContent = "";
+    els.saveStatusNote.textContent = "";
+    isFileNameManual = false;
+    renderCoverPreview();
+    syncPreviewAndOutput();
+  }
+
+  function extractYouTubeIdForEmbed(raw) {
+    const str = String(raw || "").trim();
+    if (/^[A-Za-z0-9_-]{11}$/.test(str)) return str;
+    const patterns = [
+      /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{11})/,
+      /[?&]v=([A-Za-z0-9_-]{11})/
+    ];
+    for (const re of patterns) {
+      const m = str.match(re);
+      if (m) return m[1];
+    }
+    return "";
+  }
+
+  function buildVideoEmbedInnerHtml(mode, linkVal, embedVal, caption) {
+    if (mode === "embed") {
+      const rawEmbed = String(embedVal || "").trim();
+      if (!rawEmbed) return "";
+      const safeEmbed = rawEmbed.replace(/<\/?script\b[^>]*>/gi, "");
+      if (/<iframe\b/i.test(safeEmbed)) {
+        return '<div class="khung-video-16-9">' + safeEmbed + '</div>';
+      }
+      return '<div class="video-nhung-dong">' + safeEmbed + '</div>';
+    }
+
+    const cleanLink = String(linkVal || "").trim();
+    if (!cleanLink) return "";
+
+    const ytId = extractYouTubeIdForEmbed(cleanLink);
+    if (ytId) {
+      return '<div class="khung-video-16-9"><iframe src="https://www.youtube.com/embed/' +
+        escapeHtmlAttr(ytId) +
+        '" title="' + escapeHtmlAttr(caption || "Video bài viết") +
+        '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>';
+    }
+
+    if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(cleanLink)) {
+      return '<div class="khung-video-16-9"><video src="' +
+        escapeHtmlAttr(cleanLink) +
+        '" controls preload="metadata"></video></div>';
+    }
+
+    return '<div class="khung-video-16-9"><iframe src="' +
+      escapeHtmlAttr(cleanLink) +
+      '" title="' + escapeHtmlAttr(caption || "Video bài viết") +
+      '" allowfullscreen></iframe></div>';
+  }
+
+  function syncVideoModeFields() {
+    const isEmbed = !!(els.videoModeEmbed && els.videoModeEmbed.checked);
+    if (els.videoLinkFields) els.videoLinkFields.classList.toggle("hidden", isEmbed);
+    if (els.videoEmbedFields) els.videoEmbedFields.classList.toggle("hidden", !isEmbed);
+  }
+
+  if (els.videoModeLink) els.videoModeLink.addEventListener("change", syncVideoModeFields);
+  if (els.videoModeEmbed) els.videoModeEmbed.addEventListener("change", syncVideoModeFields);
+
+  if (els.toggleInlineVideoBtn) {
+    els.toggleInlineVideoBtn.addEventListener("click", () => {
+      saveCurrentEditorSelection();
+      if (els.inlineLinkPanel) els.inlineLinkPanel.classList.add("hidden");
+      if (els.inlineImgPanel) els.inlineImgPanel.classList.add("hidden");
+      if (els.inlineVideoPanel) els.inlineVideoPanel.classList.toggle("hidden");
+      syncVideoModeFields();
+    });
+  }
+
+  if (els.closeInlineVideoBtn) {
+    els.closeInlineVideoBtn.addEventListener("click", () => {
+      if (els.inlineVideoPanel) els.inlineVideoPanel.classList.add("hidden");
+    });
+  }
+
+  if (els.insertInlineVideoBtn) {
+    els.insertInlineVideoBtn.addEventListener("click", () => {
+      const mode = (els.videoModeEmbed && els.videoModeEmbed.checked) ? "embed" : "link";
+      const linkVal = (els.inlineVideoLinkInput && els.inlineVideoLinkInput.value || "").trim();
+      const embedVal = (els.inlineVideoEmbedInput && els.inlineVideoEmbedInput.value || "").trim();
+      const caption = (els.inlineVideoCaptionInput && els.inlineVideoCaptionInput.value || "").trim();
+
+      if (mode === "link" && !linkVal) {
+        alert("Vui lòng dán link video (YouTube hoặc link video)!");
+        return;
+      }
+      if (mode === "embed" && !embedVal) {
+        alert("Vui lòng dán mã nhúng video (<iframe>)!");
+        return;
+      }
+
+      const innerVideoHtml = buildVideoEmbedInnerHtml(mode, linkVal, embedVal, caption);
+      if (!innerVideoHtml) {
+        alert("Không nhận diện được nội dung video hợp lệ!");
+        return;
+      }
+
+      const captionHtml = caption
+        ? '<div class="chu-thich-anh-dong">' + escapeHtmlText(caption) + '</div>'
+        : '';
+
+      const controlsHtml =
+        '<div class="editor-media-controls">' +
+          '<button type="button" class="btn-xoa-media-editor" title="Xóa video này">× Xóa video</button>' +
+        '</div>';
+
+      const coreVideoHtml = innerVideoHtml.includes('class="video-nhung-dong"')
+        ? innerVideoHtml.replace(/<\/div>$/, captionHtml + '</div>')
+        : '<div class="video-nhung-dong">' + innerVideoHtml + captionHtml + '</div>';
+
+      const wrappedEditorVideo =
+        '<div class="editor-media-wrapper" contenteditable="false" style="position:relative;">' +
+          controlsHtml +
+          coreVideoHtml +
+        '</div>' +
+        '<div class="x14z9mp xat24cr x1lziwak x1vvkbs xtlvy1s x126k92a"><div dir="auto"><span style="font-size: 13pt;"><br></span></div></div>';
+
+      insertHtmlAtSavedRange(wrappedEditorVideo);
+      if (els.inlineVideoLinkInput) els.inlineVideoLinkInput.value = "";
+      if (els.inlineVideoEmbedInput) els.inlineVideoEmbedInput.value = "";
+      if (els.inlineVideoCaptionInput) els.inlineVideoCaptionInput.value = "";
+      if (els.inlineVideoPanel) els.inlineVideoPanel.classList.add("hidden");
+    });
+  }
+
+  els.richEditor.addEventListener("click", (e) => {
+    const sizeBtn = e.target.closest && e.target.closest(".btn-size-media-editor");
+    if (sizeBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      const wrapper = sizeBtn.closest(".editor-media-wrapper");
+      if (!wrapper) return;
+      const reqSize = sizeBtn.dataset.imgWidth;
+      if (reqSize === "custom") {
+        const img = wrapper.querySelector(".anh-minh-hoa-dong img") || wrapper.querySelector("img");
+        const curW = (img && img.style.width) || "100%";
+        const entered = prompt("Nhập kích thước chiều rộng ảnh (ví dụ: 60%, 80%, 420px):", curW);
+        if (entered !== null && entered.trim() !== "") {
+          applyWidthToEditorImageWrapper(wrapper, entered.trim());
+        }
+      } else {
+        applyWidthToEditorImageWrapper(wrapper, reqSize);
+      }
+      return;
+    }
+
+    const delBtn = e.target.closest && e.target.closest(".btn-xoa-media-editor");
+    if (delBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      const wrapper = delBtn.closest(".editor-media-wrapper");
+      if (wrapper) {
+        wrapper.remove();
+        syncPreviewAndOutput();
+      }
+      return;
+    }
+
+    const wrapper = e.target.closest && e.target.closest(".editor-media-wrapper");
+    if (wrapper) {
+      els.richEditor.querySelectorAll(".editor-media-wrapper.selected-media").forEach(el => {
+        if (el !== wrapper) el.classList.remove("selected-media");
+      });
+      wrapper.classList.toggle("selected-media");
+    } else {
+      els.richEditor.querySelectorAll(".editor-media-wrapper.selected-media").forEach(el => {
+        el.classList.remove("selected-media");
+      });
+    }
+  });
+
+  els.richEditor.addEventListener("keydown", (e) => {
+    if (e.key === "Backspace" || e.key === "Delete") {
+      const selectedList = els.richEditor.querySelectorAll(".editor-media-wrapper.selected-media");
+      if (selectedList.length > 0) {
+        e.preventDefault();
+        selectedList.forEach(el => el.remove());
+        syncPreviewAndOutput();
+      }
+    }
+  });
+
+  function updateAutoFileNameFromTitle(force = false) {
+    const currentFileVal = (els.fileNameInput.value || "").trim();
+    if (!force && isFileNameManual && currentFileVal !== "") return;
+    const rawTitle = (els.titleInput.value || "").trim();
+    if (!rawTitle) {
+      els.fileNameInput.value = "";
+      return;
+    }
+    const slug = slugifyTitle(rawTitle).replace(/_/g, "-") || "bai-viet-moi";
+    els.fileNameInput.value = slug + ".html";
+    isFileNameManual = false;
+  }
+
+  els.fileNameInput.addEventListener("input", () => {
+    const val = (els.fileNameInput.value || "").trim();
+    if (val === "") {
+      isFileNameManual = false;
+      updateAutoFileNameFromTitle(true);
+    } else {
+      isFileNameManual = true;
+    }
+    syncPreviewAndOutput();
+  });
+
+  if (els.autoSlugBtn) {
+    els.autoSlugBtn.addEventListener("click", () => {
+      isFileNameManual = false;
+      updateAutoFileNameFromTitle(true);
+      syncPreviewAndOutput();
+    });
+  }
+
+  [els.dateInput, els.titleInput, els.backUrlInput, els.coverImgInput].forEach(inp => {
+    inp.addEventListener("input", () => {
+      if (inp === els.titleInput) {
+        if (!(els.fileNameInput.value || "").trim()) {
+          isFileNameManual = false;
+        }
+        updateAutoFileNameFromTitle(false);
+      }
+      if (inp === els.coverImgInput) renderCoverPreview();
+      syncPreviewAndOutput();
+    });
+  });
+
+  els.richEditor.addEventListener("input", syncPreviewAndOutput);
+  els.loadSampleBtn.addEventListener("click", loadSampleArticle);
+  els.clearFormBtn.addEventListener("click", clearArticleForm);
+
+  loadSampleArticle();
+
+  els.jsFileNameInput = document.getElementById("jsFileNameInput");
+  els.jsArraySelect = document.getElementById("jsArraySelect");
+  els.jsInsertPosSelect = document.getElementById("jsInsertPosSelect");
+  els.jsExistingFileInput = document.getElementById("jsExistingFileInput");
+  els.jsDescRow = document.getElementById("jsDescRow");
+  els.jsDescInput = document.getElementById("jsDescInput");
+  els.jsTargetVarBadge = document.getElementById("jsTargetVarBadge");
+  els.copyJsItemBtn = document.getElementById("copyJsItemBtn");
+  els.downloadJsBtn = document.getElementById("downloadJsBtn");
+  els.directSaveJsBtn = document.getElementById("directSaveJsBtn");
+  els.deleteSelectedJsItemBtn = document.getElementById("deleteSelectedJsItemBtn");
+  els.copyFullJsBtn = document.getElementById("copyFullJsBtn");
+  els.jsOutputBox = document.getElementById("jsOutputBox");
+
+  const CATEGORY_JS_MAP = {
+    "Lời Chúa Mỗi Ngày": { jsFile: "data-tintuc_3.js", arrayName: "DATA_1", includeDesc: false },
+    "Suy Niệm Lời Chúa": { jsFile: "data-tintuc_3.js", arrayName: "DATA_2", includeDesc: false },
+    "Tin Tức Giáo Xứ": { jsFile: "data-tintuc_3.js", arrayName: "DATA_1", includeDesc: false },
+    "Tin Tức Giáo Phận": { jsFile: "data-tintuc_3.js", arrayName: "DATA_2", includeDesc: false },
+    "Giáo Hội Việt Nam": { jsFile: "data-giaohoivietnam.js", arrayName: "DANH_SACH_TIN", includeDesc: true },
+    "Giáo Hội Toàn Cầu": { jsFile: "data-giaohoitoancau.js", arrayName: "DANH_SACH_TIN", includeDesc: true }
+  };
+
+  const JS_TEMPLATES = {
+    "data-tintuc_3.js": `/* =====================================================
+   KHO DỮ LIỆU BOX LỜI CHÚA (2 TAB)
+   - DATA_1: Lời Chúa mỗi ngày
+   - DATA_2: Suy Niệm Lời Chúa
+   =====================================================*/
+
+var DATA_1 = [
+    
+];
+
+var DATA_2 = [
+    
+];
+`,
+    "data-giaohoivietnam.js": `/* =====================================================
+   KHO DỮ LIỆU TIN TỨC CỦA BẠN
+   Muốn thêm tin mới, bạn chỉ việc copy 1 cụm {} ném xuống dưới
+===================================================== */
+var DANH_SACH_TIN = [
+    {
+        title: "NGÀY 04 THÁNG 10: THÁNH PHANXICÔ ASSISI, ĐẤNG SÁNG LẬP DÒNG PHANXICÔ, BỔN MẠNG NƯỚC Ý",
+        img: "https://giaoxuhongan.com/files/tin/390/png/ngay-04-thang-10-thanh-phanxico-assisi-dang-sang-lap-dong-phanxico-bon-mang-nuoc-y.png",
+        desc: "",
+        url: "tingiaohoi-thanh-phanxico-assisi.html",
+        date: "03/10/2026"
+    }
+];
+`
+  };
+
+  let linkedJsFileHandle = null;
+  let currentJsBaseText = JS_TEMPLATES["data-tintuc_3.js"];
+  let forceIncludeDesc = false;
+
+  function escapeJsString(str) {
+    return String(str ?? "")
+      .replace(/\\/g, "\\\\")
+      .replace(/"/g, '\\"')
+      .replace(/\r?\n/g, " ");
+  }
+
+  function shouldIncludeDescField(sourceText, arrayName) {
+    if (forceIncludeDesc) return true;
+    const arr = String(arrayName || "");
+    if (arr === "DANH_SACH_TIN") return true;
+    if (/\bdesc\s*:/i.test(sourceText)) return true;
+    return false;
+  }
+
+  function buildNewJsArticleObjectLiteral(sourceText, arrayName) {
+    const title = (els.titleInput.value || "Bài viết mới").trim();
+    const img = (els.coverImgInput.value || "").trim();
+    const url = getSanitizedFileName();
+    const dateStr = (els.dateInput.value || "").trim();
+    const withDesc = shouldIncludeDescField(sourceText, arrayName);
+    const descVal = (els.jsDescInput && els.jsDescInput.value || "").trim();
+
+    if (els.jsDescRow) {
+      els.jsDescRow.classList.toggle("hidden", !withDesc);
+    }
+
+    const lines = [
+      "    {",
+      '        title: "' + escapeJsString(title) + '",',
+      '        img: "' + escapeJsString(img) + '",'
+    ];
+    if (withDesc) {
+      lines.push('        desc: "' + escapeJsString(descVal) + '",');
+    }
+    lines.push('        url: "' + escapeJsString(url) + '",');
+    lines.push('        date: "' + escapeJsString(dateStr) + '"');
+    lines.push("    }");
+    return lines.join("\n");
+  }
+
+  function updateJsArrayInSource(sourceText, arrayName, newItemLiteral, position) {
+    const safeArr = String(arrayName || "DATA_1").trim();
+    const pattern = new RegExp("(var\\s+" + safeArr + "\\s*=\\s*\\[)([\\s\\S]*?)(\\n\\s*\\];)");
+    const match = sourceText.match(pattern);
+
+    if (!match) {
+      return sourceText.trimEnd() + "\n\nvar " + safeArr + " = [\n" + newItemLiteral + "\n];\n";
+    }
+
+    const head = match[1];
+    const body = match[2];
+    const tail = match[3];
+    const trimmedBody = body.replace(/^\s*\n/, "").replace(/\n\s*$/, "");
+
+    let nextBody = "";
+    if (!trimmedBody) {
+      nextBody = "\n" + newItemLiteral;
+    } else if (position === "bottom") {
+      nextBody = "\n" + trimmedBody + ",\n" + newItemLiteral;
+    } else {
+      nextBody = "\n" + newItemLiteral + ",\n" + trimmedBody;
+    }
+
+    return sourceText.replace(pattern, head + nextBody + tail);
+  }
+
+  function getSanitizedJsFileName() {
+    let name = (els.jsFileNameInput && els.jsFileNameInput.value || "").trim();
+    if (!name) name = "data-tintuc_3.js";
+    if (!name.toLowerCase().endsWith(".js")) name += ".js";
+    return name;
+  }
+
+  function applyCategoryJsMapping(categoryValue) {
+    const cfg = CATEGORY_JS_MAP[categoryValue];
+    if (!cfg) return;
+    linkedJsFileHandle = null;
+    forceIncludeDesc = !!cfg.includeDesc;
+    if (els.jsFileNameInput) els.jsFileNameInput.value = cfg.jsFileName;
+    if (els.jsArraySelect) els.jsArraySelect.value = cfg.arrayName;
+    if (JS_TEMPLATES[cfg.jsFile]) {
+      currentJsBaseText = JS_TEMPLATES[cfg.jsFile];
+    }
+  }
+
+  function syncJsOutput() {
+    if (!els.jsOutputBox) return;
+    const arrName = (els.jsArraySelect && els.jsArraySelect.value) || "DATA_1";
+    const pos = (els.jsInsertPosSelect && els.jsInsertPosSelect.value) || "top";
+    if (els.jsTargetVarBadge) {
+      els.jsTargetVarBadge.textContent = "Mảng đích: " + arrName + " (" + getSanitizedJsFileName() + ")";
+    }
+    const itemLiteral = buildNewJsArticleObjectLiteral(currentJsBaseText, arrName);
+    els.jsOutputBox.value = updateJsArrayInSource(currentJsBaseText, arrName, itemLiteral, pos);
+  }
+
+  els.categorySelect.addEventListener("change", () => {
+    applyCategoryJsMapping(els.categorySelect.value);
+    syncJsOutput();
+  });
+
+  const origSyncPreviewAndOutput = syncPreviewAndOutput;
+  syncPreviewAndOutput = function() {
+    origSyncPreviewAndOutput();
+    syncJsOutput();
+  };
+
+  if (els.jsArraySelect) {
+    els.jsArraySelect.addEventListener("change", () => {
+      const val = els.jsArraySelect.value;
+      if (val === "DANH_SACH_TIN") {
+        forceIncludeDesc = true;
+        if ((!els.jsFileNameInput.value || els.jsFileNameInput.value === "data-tintuc_3.js") && JS_TEMPLATES["data-giaohoivietnam.js"]) {
+          currentJsBaseText = JS_TEMPLATES["data-giaohoivietnam.js"];
+          els.jsFileNameInput.value = "data-giaohoivietnam.js";
+        }
+      } else {
+        forceIncludeDesc = false;
+      }
+      syncJsOutput();
+    });
+  }
+
+  if (els.jsInsertPosSelect) els.jsInsertPosSelect.addEventListener("change", syncJsOutput);
+  if (els.jsDescInput) els.jsDescInput.addEventListener("input", syncJsOutput);
+  if (els.jsFileNameInput) els.jsFileNameInput.addEventListener("input", syncJsOutput);
+
+  if (els.jsExistingFileInput) {
+    els.jsExistingFileInput.addEventListener("change", async (e) => {
+      const file = (e.target.files || [])[0];
+      if (!file) return;
+      try {
+        currentJsBaseText = await file.text();
+        linkedJsFileHandle = null;
+        if (els.jsFileNameInput) els.jsFileNameInput.value = file.name;
+
+        const detectedVars = [];
+        for (const cand of ["DANH_SACH_TIN", "DATA_1", "DATA_2"]) {
+          if (new RegExp("var\\s+" + cand + "\\s*=\\s*\\[").test(currentJsBaseText)) {
+            detectedVars.push(cand);
+          }
+        }
+        if (detectedVars.length > 0 && els.jsArraySelect) {
+          const currentSelected = els.jsArraySelect.value;
+          if (!detectedVars.includes(currentSelected)) {
+            els.jsArraySelect.value = detectedVars[0];
+          }
+        }
+        forceIncludeDesc = /\bdesc\s*:/i.test(currentJsBaseText) || (els.jsArraySelect && els.jsArraySelect.value === "DANH_SACH_TIN");
+
+        syncJsOutput();
+        els.saveStatusNote.textContent = "✓ Đã nạp file " + file.name + (detectedVars.length ? " (mảng: " + detectedVars.join(", ") + ")" : "");
+      } catch (err) {
+        alert("Không đọc được file JS: " + err.message);
+      } finally {
+        els.jsExistingFileInput.value = "";
+      }
+    });
+  }
+
+  if (els.copyJsItemBtn) {
+    els.copyJsItemBtn.addEventListener("click", async () => {
+      const arrName = (els.jsArraySelect && els.jsArraySelect.value) || "DATA_1";
+      const snippet = buildNewJsArticleObjectLiteral(currentJsBaseText, arrName) + ",";
+      try {
+        await navigator.clipboard.writeText(snippet);
+        els.saveStatusNote.textContent = "✓ Đã copy object bài viết mới cho " + arrName + "!";
+      } catch (e) {
+        alert("Đã tạo object bài viết:\n" + snippet);
+      }
+    });
+  }
+
+  if (els.copyFullJsBtn) {
+    els.copyFullJsBtn.addEventListener("click", async () => {
+      const fullJs = els.jsOutputBox.value;
+      try {
+        await navigator.clipboard.writeText(fullJs);
+        els.saveStatusNote.textContent = "✓ Đã copy toàn bộ nội dung file " + getSanitizedJsFileName() + "!";
+      } catch (e) {
+        els.jsOutputBox.select();
+        document.execCommand("copy");
+        els.saveStatusNote.textContent = "✓ Đã copy toàn bộ nội dung file JS!";
+      }
+    });
+  }
+
+  if (els.downloadJsBtn) {
+    els.downloadJsBtn.addEventListener("click", () => {
+      const jsFileName = getSanitizedJsFileName();
+      const blob = new Blob([els.jsOutputBox.value], { type: "application/javascript;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = jsFileName;
+      a.click();
+      URL.revokeObjectURL(url);
+      els.saveStatusNote.textContent = "✓ Đã xuất file " + jsFileName;
+    });
+  }
+
+  if (els.directSaveJsBtn) {
+    els.directSaveJsBtn.addEventListener("click", async () => {
+      if (typeof window.showSaveFilePicker !== "function") {
+        alert("Trình duyệt không hỗ trợ lưu ghi đè trực tiếp. Hãy bấm 'Tải file .js đã cập nhật'.");
+        return;
+      }
+      try {
+        const suggestedName = getSanitizedJsFileName();
+        const handle = linkedJsFileHandle || await window.showSaveFilePicker({
+          suggestedName,
+          types: [{
+            description: "JavaScript Data File",
+            accept: { "application/javascript": [".js"] }
+          }]
+        });
+        linkedJsFileHandle = handle;
+        if (els.jsFileNameInput) els.jsFileNameInput.value = handle.name;
+        const writable = await handle.createWritable();
+        await writable.write(els.jsOutputBox.value);
+        await writable.close();
+        currentJsBaseText = els.jsOutputBox.value;
+        els.saveStatusNote.textContent = "✓ Đã lưu ghi đè vào " + handle.name;
+      } catch (err) {
+        if (err && err.name !== "AbortError") {
+          alert("Không thể lưu file JS: " + err.message);
+        }
+      }
+    });
+  }
+
+  function findEnclosingJsObjectBounds(text, selStart, selEnd) {
+    const objects = [];
+    let depth = 0;
+    let objStart = -1;
+    let inString = false;
+    let stringChar = "";
+    let escaped = false;
+    let inLineComment = false;
+    let inBlockComment = false;
+
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      const next = text[i + 1] || "";
+
+      if (inLineComment) {
+        if (ch === "\n") inLineComment = false;
+        continue;
+      }
+      if (inBlockComment) {
+        if (ch === "*" && next === "/") {
+          inBlockComment = false;
+          i++;
+        }
+        continue;
+      }
+      if (inString) {
+        if (escaped) {
+          escaped = false;
+        } else if (ch === "\\") {
+          escaped = true;
+        } else if (ch === stringChar) {
+          inString = false;
+        }
+        continue;
+      }
+
+      if (ch === "/" && next === "/") {
+        inLineComment = true;
+        i++;
+        continue;
+      }
+      if (ch === "/" && next === "*") {
+        inBlockComment = true;
+        i++;
+        continue;
+      }
+      if (ch === '"' || ch === "'" || ch === "`") {
+        inString = true;
+        stringChar = ch;
+        continue;
+      }
+
+      if (ch === "{") {
+        if (depth === 0) objStart = i;
+        depth++;
+      } else if (ch === "}") {
+        depth--;
+        if (depth === 0 && objStart !== -1) {
+          objects.push({ start: objStart, end: i + 1 });
+          objStart = -1;
+        }
+      }
+    }
+
+    const effectiveEnd = selEnd > selStart ? selEnd : selStart + 1;
+    return objects.filter(obj => obj.start < effectiveEnd && obj.end > selStart);
+  }
+
+  function removeSelectedArticlesFromJsBox() {
+    if (!els.jsOutputBox) return;
+    const text = els.jsOutputBox.value;
+    const selStart = els.jsOutputBox.selectionStart;
+    const selEnd = els.jsOutputBox.selectionEnd;
+
+    if (selStart === selEnd) {
+      alert("Vui lòng dùng chuột bôi xanh (chọn) một đoạn nội dung thuộc bài viết cần xóa trong khung mã JS trước!");
+      els.jsOutputBox.focus();
+      return;
+    }
+
+    const matchedObjects = findEnclosingJsObjectBounds(text, selStart, selEnd);
+    if (!matchedObjects.length) {
+      alert("Vùng bôi xanh chưa nằm trong khối bài viết { ... } nào. Hãy bôi xanh tiêu đề, link hoặc một đoạn bất kỳ của bài cần xóa!");
+      return;
+    }
+
+    const titlesPreview = matchedObjects.map((obj, idx) => {
+      const snippet = text.slice(obj.start, obj.end);
+      const m = snippet.match(/title\s*:\s*["']([^"']+)["']/);
+      return (idx + 1) + ". " + (m ? m[1] : "Khối bài viết #" + (idx + 1));
+    }).join("\n");
+
+    if (!confirm("Bạn có chắc muốn xóa " + matchedObjects.length + " bài viết sau khỏi danh sách JS?\n\n" + titlesPreview)) {
+      return;
+    }
+
+    let updated = text;
+    for (let i = matchedObjects.length - 1; i >= 0; i--) {
+      const obj = matchedObjects[i];
+      let cutStart = obj.start;
+      let cutEnd = obj.end;
+
+      while (cutStart > 0 && (updated[cutStart - 1] === " " || updated[cutStart - 1] === "\t")) {
+        cutStart--;
+      }
+      if (cutStart > 0 && updated[cutStart - 1] === "\n") {
+        cutStart--;
+        if (cutStart > 0 && updated[cutStart - 1] === "\r") cutStart--;
+      }
+
+      let afterIdx = cutEnd;
+      while (afterIdx < updated.length && /\s/.test(updated[afterIdx])) {
+        afterIdx++;
+      }
+      if (updated[afterIdx] === ",") {
+        cutEnd = afterIdx + 1;
+      } else {
+        let beforeIdx = cutStart - 1;
+        while (beforeIdx >= 0 && /\s/.test(updated[beforeIdx])) {
+          beforeIdx--;
+        }
+        if (beforeIdx >= 0 && updated[beforeIdx] === ",") {
+          cutStart = beforeIdx;
+        }
+      }
+
+      updated = updated.slice(0, cutStart) + updated.slice(cutEnd);
+    }
+
+    updated = updated.replace(/,\s*(\n\s*\])/g, "$1");
+
+    els.jsOutputBox.value = updated;
+    const arrName = (els.jsArraySelect && els.jsArraySelect.value) || "DATA_1";
+    const pos = (els.jsInsertPosSelect && els.jsInsertPosSelect.value) || "top";
+    const currentNewItem = buildNewJsArticleObjectLiteral(updated, arrName);
+    const strippedBase = removeLiteralFromJsSource(updated, arrName, currentNewItem);
+    currentJsBaseText = strippedBase;
+
+    els.saveStatusNote.textContent = "✓ Đã xóa " + matchedObjects.length + " bài viết khỏi mã JS!";
+  }
+
+  function removeLiteralFromJsSource(sourceText, arrayName, itemLiteral) {
+    const escaped = itemLiteral.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const patterns = [
+      new RegExp("\\n?" + escaped + "\\s*,", "g"),
+      new RegExp(",\\s*\\n?" + escaped, "g"),
+      new RegExp("\\n?" + escaped, "g")
+    ];
+    let res = sourceText;
+    for (const p of patterns) {
+      if (p.test(res)) {
+        res = res.replace(p, "");
+        break;
+      }
+    }
+    return res;
+  }
+
+  if (els.deleteSelectedJsItemBtn) {
+    els.deleteSelectedJsItemBtn.addEventListener("click", removeSelectedArticlesFromJsBox);
+  }
+
+  if (els.jsOutputBox) {
+    els.jsOutputBox.addEventListener("keydown", (e) => {
+      if ((e.key === "Delete" || e.key === "Backspace") && els.jsOutputBox.selectionStart !== els.jsOutputBox.selectionEnd) {
+        e.preventDefault();
+        removeSelectedArticlesFromJsBox();
+      }
+    });
+  }
+
+  applyCategoryJsMapping(els.categorySelect.value);
+  syncJsOutput();
+</script>
+</body>
+</html>
